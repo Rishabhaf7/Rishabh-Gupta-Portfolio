@@ -568,7 +568,7 @@
     border-right: 3px solid currentColor;
 }
 
-..line-one {
+.line-one {
     animation:
         typing-first 0.5s steps(7, end) forwards,
         blink 0.4s step-end 2,
@@ -597,8 +597,7 @@
 @keyframes hide-cursor {
     to { border-right-color: transparent; }
 }
-
-    #welcome-screen {
+#welcome-screen {
     position: fixed;
     inset: 0;
     background: #0b0b0f;
@@ -607,7 +606,8 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    transition: opacity 0.6s ease;
+    opacity: 1;
+    transition: opacity 0.7s ease;
 }
 
 #welcome-screen.hide {
@@ -630,21 +630,20 @@
     width: 10px;
     height: 25px;
     animation: ribbonFall linear forwards;
+    pointer-events: none;
 }
 
 @keyframes ribbonFall {
-    0% {
-        transform: translateY(0) rotate(0deg);
-    }
-    100% {
+    to {
         transform: translateY(110vh) rotate(900deg);
     }
 }
-  </style>
+</style>
 </head>
 <body>
-  <div id="welcome-screen">
+ <div id="welcome-screen">
     <h1 id="welcome"></h1>
+</div>
 </div>
   <div class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
@@ -980,10 +979,13 @@ document.addEventListener('keydown', function(e) {
 });
     document.addEventListener("DOMContentLoaded", () => {
 
-    const screen = document.getElementById("welcome-screen");
-    const text = document.getElementById("welcome-text");
+// Welcome Celebration Animation
+const screen = document.getElementById('welcome-screen');
+const text = document.getElementById('welcome');
 
-    const message = "Welcome, I'm Rishabh Gupta!";
+if (screen && text) {
+
+    const message = "Welcome!";
     let i = 0;
 
     // Typing animation
@@ -995,39 +997,42 @@ document.addEventListener('keydown', function(e) {
         }
     }
 
-    // Celebration ribbons
+    // Create celebration ribbons
     const colors = [
         "#ff4757", "#ffa502", "#2ed573",
         "#1e90ff", "#e056fd", "#f9ca24"
     ];
 
     for (let i = 0; i < 150; i++) {
-        const ribbon = document.createElement("div");
+        const ribbon = document.createElement('div');
 
-        ribbon.className = "ribbon";
-        ribbon.style.left = Math.random() * 100 + "vw";
+        ribbon.className = 'ribbon';
+        ribbon.style.left = Math.random() * 100 + 'vw';
         ribbon.style.backgroundColor =
             colors[Math.floor(Math.random() * colors.length)];
 
         ribbon.style.animationDuration =
-            (2 + Math.random() * 2) + "s";
+            (2 + Math.random() * 2) + 's';
 
         ribbon.style.animationDelay =
-            Math.random() * 1.5 + "s";
+            Math.random() * 0.8 + 's';
 
         screen.appendChild(ribbon);
     }
 
+    // Start typing
     typeText();
 
-    // Hide after 3 seconds
+    // Hide celebration after 4 seconds
     setTimeout(() => {
-        screen.classList.add("hide");
+        screen.classList.add('hide');
 
-        setTimeout(() => screen.remove(), 700);
-    }, 3000);
+        setTimeout(() => {
+            screen.remove();
+        }, 700);
 
-});
+    }, 4000);
+}
   </script>
 </body>
 </html>
