@@ -18,202 +18,74 @@
       --line: rgba(25,25,23,.11);
       --max: 1120px;
     }
-
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; scroll-padding-top: 85px; }
-
     body {
-      margin: 0;
-      overflow-x: hidden;
-      color: var(--text);
-      background: var(--bg);
+      margin: 0; overflow-x: hidden; color: var(--text); background: var(--bg);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
     }
-
     a { color: inherit; text-decoration: none; }
     .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
     .mono, .eyebrow, .tag { font-family: Inter, sans-serif; }
-
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: saturate(180%) blur(18px);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
-      background: rgba(248,248,246,.88);
-      border-bottom: 1px solid var(--line);
-      transition: background .3s ease, box-shadow .3s ease;
+      position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px); background: rgba(248,248,246,.88);
+      border-bottom: 1px solid var(--line); transition: background .3s ease, box-shadow .3s ease;
     }
-
-    .nav {
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand { font-weight: 700; letter-spacing: -.035em; font-size: .95rem; }
-
-    .navlinks {
-      display: flex;
-      gap: 25px;
-      align-items: center;
-      color: #424245;
-      font-size: .78rem;
-    }
-
-    .navlinks a,
-    .navlinks a:hover,
-    .nav-cta { transition: color .25s ease; }
-
-    .navlinks a:hover,
-    .nav-cta { color: #171715 !important; }
-
-    .menu {
-      display: none;
-      border: 1px solid var(--line);
-      color: var(--text);
-      background: #fff;
-      padding: 7px 12px;
-      border-radius: 20px;
-      cursor: pointer;
-    }
-
+    .nav { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { text-decoration: none; color: inherit; font-size: 24px; font-weight: 700; letter-spacing: -.035em; }
+    .navlinks { display: flex; gap: 25px; align-items: center; color: #424245; font-size: .78rem; }
+    .navlinks a, .navlinks a:hover, .nav-cta { transition: color .25s ease; }
+    .navlinks a:hover, .nav-cta { color: #171715 !important; }
+    .menu { display: none; border: 1px solid var(--line); color: var(--text); background: #fff; padding: 7px 12px; border-radius: 20px; cursor: pointer; }
     .hero {
-      position: relative;
-      min-height: 720px;
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(25px, 5vw, 65px);
-      padding: 90px 0;
-      text-align: left;
+      position: relative; min-height: 720px; display: grid; grid-template-columns: 1.1fr .9fr;
+      align-items: center; justify-content: center; gap: clamp(25px, 5vw, 65px); padding: 90px 0; text-align: left;
     }
-
-    .hero-content {
-      width: 100%;
-      max-width: 620px;
-      animation: hero-enter 1s cubic-bezier(.2,.7,.2,1) both;
-    }
-
-    .eyebrow {
-      color: #777772;
-      font-size: .78rem;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(3.5rem, 7vw, 6.5rem);
-      line-height: .98;
-      letter-spacing: -.075em;
-      margin: 22px 0 20px;
-      font-weight: 700;
-    }
-
+    .hero-content { width: 100%; max-width: 620px; animation: hero-enter 1s cubic-bezier(.2,.7,.2,1) both; }
+    .eyebrow { color: #777772; font-size: .78rem; letter-spacing: .11em; text-transform: uppercase; }
+    h1 { font-size: clamp(3.5rem, 7vw, 6.5rem); line-height: .98; letter-spacing: -.075em; margin: 22px 0 20px; font-weight: 700; }
     h1 .gradient { color: #242421; background: none; }
-
-    .hero-lead {
-      max-width: 580px;
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(1.08rem, 2vw, 1.35rem);
-      line-height: 1.8;
-    }
-
+    .hero-title { font-size: clamp(3.5rem, 8vw, 7.5rem); font-weight: 800; }
+    .typing-line { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; vertical-align: bottom; border-right: 3px solid currentColor; }
+    .line-one { animation: typing-first .5s steps(7,end) forwards, blink .4s step-end 2, hide-cursor 0s .5s forwards; }
+    .line-two { animation: typing-second .6s steps(8,end) .6s forwards, blink .4s step-end 2 .6s, hide-cursor 0s 1.2s forwards; }
+    @keyframes typing-first { to { width: 7ch; } }
+    @keyframes typing-second { to { width: 8ch; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+    @keyframes hide-cursor { to { border-right-color: transparent; } }
+    .hero-lead { max-width: 580px; margin: 0; color: var(--muted); font-size: clamp(1.08rem, 2vw, 1.35rem); line-height: 1.8; }
     .hero-lead strong { color: var(--text); font-weight: 600; }
     .hero .actions { justify-content: flex-start; }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 19px;
-      border-radius: 999px;
-      font-weight: 500;
-      font-size: .9rem;
-      cursor: pointer;
-      transition: transform .35s cubic-bezier(.2,.7,.2,1), background .3s ease,
-        box-shadow .3s ease, border-color .3s ease, color .3s ease;
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 19px; border-radius: 999px;
+      font-weight: 500; font-size: .9rem; cursor: pointer;
+      transition: transform .35s cubic-bezier(.2,.7,.2,1), background .3s ease, box-shadow .3s ease, border-color .3s ease, color .3s ease;
     }
-
     .btn:hover { transform: translateY(-3px); }
-
-    .primary {
-      color: #fff;
-      background: #242421;
-      border: 1px solid #242421;
-    }
-
+    .primary { color: #fff; background: #242421; border: 1px solid #242421; }
     .primary:hover { background: #444440; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
-
-    .secondary {
-      color: #242421;
-      border: 1px solid #a8a8a2;
-      background: rgba(255,255,255,.45);
-    }
-
+    .secondary { color: #242421; border: 1px solid #a8a8a2; background: rgba(255,255,255,.45); }
     .secondary:hover { background: #ececea; border-color: #555550; }
-
     .profile-visual {
-      position: relative;
-      width: 100%;
-      min-width: 0;
-      min-height: 430px;
-      display: grid;
-      place-items: center;
-      isolation: isolate;
-      animation: hero-enter 1.2s .15s cubic-bezier(.2,.7,.2,1) both;
+      position: relative; width: 100%; min-width: 0; min-height: 430px; display: grid; place-items: center;
+      isolation: isolate; animation: hero-enter 1.2s .15s cubic-bezier(.2,.7,.2,1) both;
     }
-
     .profile-code-card {
-      position: relative;
-      width: min(100%, 390px);
-      max-width: 100%;
-      padding: 23px;
-      border-radius: 16px;
-      background: rgba(16,24,42,.88);
-      border: 1px solid rgba(136,171,225,.25);
+      position: relative; width: min(100%, 390px); max-width: 100%; padding: 23px; border-radius: 16px;
+      background: rgba(16,24,42,.88); border: 1px solid rgba(136,171,225,.25);
       box-shadow: 0 28px 90px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.04);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transform: rotate(2deg);
-      animation: profile-float 6s ease-in-out infinite;
-      transition: border-color .3s ease, box-shadow .3s ease;
-      will-change: transform;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transform: rotate(2deg);
+      animation: profile-float 6s ease-in-out infinite; transition: border-color .3s ease, box-shadow .3s ease; will-change: transform;
     }
-
-    .profile-code-card:hover {
-      border-color: rgba(180,180,170,.6);
-      box-shadow: 0 35px 100px rgba(0,0,0,.18);
-    }
-
+    .profile-code-card:hover { border-color: rgba(180,180,170,.6); box-shadow: 0 35px 100px rgba(0,0,0,.18); }
     .profile-window-bar { display: flex; align-items: center; gap: 7px; margin-bottom: 25px; }
-
-    .profile-window-bar > span {
-      width: 9px;
-      height: 9px;
-      flex-shrink: 0;
-      border-radius: 50%;
-    }
-
+    .profile-window-bar > span { width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; }
     .profile-window-bar > span:nth-child(1) { background: #ff7f8a; }
     .profile-window-bar > span:nth-child(2) { background: #f3c66b; }
     .profile-window-bar > span:nth-child(3) { background: #64d9b5; }
-
     .profile-window-bar small { margin-left: auto; color: #8291a8; font: 11px ui-monospace, monospace; }
     .profile-code { color: #a9bad4; font: 13px/2 ui-monospace, monospace; white-space: nowrap; }
     .profile-comment { color: #71829e; }
@@ -221,107 +93,29 @@
     .profile-value { color: #78dcca; }
     .profile-indent { padding-left: 22px; }
     .profile-indent-2 { padding-left: 42px; }
-
-    .profile-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 23px;
-      color: #c2d0e5;
-      font: 10px ui-monospace, monospace;
-      letter-spacing: .04em;
-    }
-
-    .profile-pulse {
-      width: 7px;
-      height: 7px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: #78dcca;
-      box-shadow: 0 0 0 5px rgba(86,224,208,.12);
-      animation: profile-pulse 2s ease-in-out infinite;
-    }
-
+    .profile-status { display: flex; align-items: center; gap: 10px; margin-top: 23px; color: #c2d0e5; font: 10px ui-monospace, monospace; letter-spacing: .04em; }
+    .profile-pulse { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: #78dcca; box-shadow: 0 0 0 5px rgba(86,224,208,.12); animation: profile-pulse 2s ease-in-out infinite; }
     section { padding: 100px 0; }
     section:nth-of-type(even) { background: #fff; }
-
     .section-head { text-align: center; margin: 0 auto 48px; max-width: 760px; }
-
-    .section-head h2 {
-      font-size: clamp(2.3rem, 5vw, 4.1rem);
-      letter-spacing: -.065em;
-      line-height: 1.05;
-      margin: 12px 0;
-      font-weight: 700;
-      text-wrap: balance;
-    }
-
-    .section-note {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 620px;
-      margin: 14px auto 0;
-      line-height: 1.8;
-    }
-
-    .about-grid,
-    .edu-grid,
-    .project-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
+    .section-head h2 { font-size: clamp(2.3rem, 5vw, 4.1rem); letter-spacing: -.065em; line-height: 1.05; margin: 12px 0; font-weight: 700; text-wrap: balance; }
+    .section-note { color: var(--muted); font-size: 1.05rem; max-width: 620px; margin: 14px auto 0; line-height: 1.8; }
+    .about-grid, .edu-grid, .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .about-grid { grid-template-columns: 1.15fr .85fr; }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid rgba(0,0,0,.055);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.035);
-      transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease;
-    }
-
+    .card { background: var(--panel); border: 1px solid rgba(0,0,0,.055); border-radius: 20px; padding: 30px; box-shadow: 0 8px 30px rgba(0,0,0,.035); transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease; }
     .card p { color: var(--muted); margin: 0; }
-
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    .stat {
-      padding: 22px;
-      border-radius: 16px;
-      background: #f0f0ed;
-      transition: transform .3s ease, background .3s ease;
-    }
-
+    .stat { padding: 22px; border-radius: 16px; background: #f0f0ed; transition: transform .3s ease, background .3s ease; }
     .stat:hover { transform: translateY(-4px); background: #e9e9e5; }
     .stat b { display: block; font-size: 2rem; letter-spacing: -.06em; color: var(--text); }
     .stat span { color: var(--muted); font-size: .8rem; }
-
     .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
     .skill-card h3 { margin: 0 0 13px; font-size: 1.05rem; }
     .skill-card p { color: var(--muted); font-size: .9rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
-
-    .tag {
-      font-size: .72rem;
-      padding: 6px 10px;
-      border-radius: 999px;
-      color: #444440;
-      border: 1px solid #deded9;
-      background: #f4f4f1;
-    }
-
-    .skill-card:hover,
-    .edu-card:hover,
-    .project:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 18px 45px rgba(0,0,0,.075);
-      border-color: rgba(40,40,35,.13);
-    }
-
+    .tag { font-size: .72rem; padding: 6px 10px; border-radius: 999px; color: #444440; border: 1px solid #deded9; background: #f4f4f1; }
+    .skill-card:hover, .edu-card:hover, .project:hover { transform: translateY(-7px); box-shadow: 0 18px 45px rgba(0,0,0,.075); border-color: rgba(40,40,35,.13); }
     .timeline { display: grid; gap: 16px; max-width: 940px; margin: auto; }
-
     .role { display: grid; grid-template-columns: 190px 1fr; gap: 28px; }
     .role-date, .project-type { color: #3f3f3a; }
     .role-date { font-size: .78rem; font-weight: 600; }
@@ -330,123 +124,44 @@
     .role h4 { color: #515154; font-size: .92rem; margin: 4px 0 15px; font-weight: 600; }
     .role ul { color: var(--muted); padding-left: 19px; margin: 0; }
     .role li { margin: 8px 0; }
-
-    .role-description {
-      color: var(--muted) !important;
-      font-size: .84rem;
-      margin: 0 0 12px !important;
-    }
-
+    .role-description { color: var(--muted) !important; font-size: .84rem; margin: 0 0 12px !important; }
     .role-description--spaced { margin: 18px 0 10px !important; }
     .education-detail { margin-top: 10px !important; }
     .highlights-heading { margin: 30px 0 14px; }
-
-    .project {
-      min-height: 275px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: #f0f0ed;
-      border: 0;
-      box-shadow: none;
-    }
-
+    .project { min-height: 275px; display: flex; flex-direction: column; justify-content: space-between; background: #f0f0ed; border: 0; box-shadow: none; }
     .project-type { font-size: .75rem; font-weight: 600; }
     .project h3 { font-size: 1.5rem; margin: 12px 0; letter-spacing: -.04em; }
     .project p { color: var(--muted); font-size: .95rem; }
     .edu-card h3 { margin: 8px 0 6px; font-size: 1.12rem; }
     .edu-card p { color: var(--muted); margin: 0; font-size: .9rem; }
-
     .award-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-    .award {
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 14px;
-      color: #51514c;
-      font-size: .9rem;
-    }
-
+    .award { padding: 18px 20px; border: 1px solid var(--line); background: #fff; border-radius: 14px; color: #51514c; font-size: .9rem; }
     .award::before { content: "✦"; color: #555550; margin-right: 10px; }
-
-    .contact {
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-      padding: 120px 0;
-      background: #20201e !important;
-      color: #fff;
-    }
-
-    .contact::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: .08;
-      pointer-events: none;
-      background: repeating-linear-gradient(0deg, transparent 0 31px, #fff 31px 32px),
-        repeating-linear-gradient(90deg, transparent 0 31px, #fff 31px 32px);
-      mask-image: radial-gradient(ellipse at center, #000, transparent 75%);
-    }
-
+    .contact { position: relative; overflow: hidden; text-align: center; padding: 120px 0; background: #20201e !important; color: #fff; }
+    .contact::after { content: ""; position: absolute; inset: 0; opacity: .08; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 31px, #fff 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, #fff 31px 32px); mask-image: radial-gradient(ellipse at center, #000, transparent 75%); }
     .contact .wrap { position: relative; z-index: 1; }
     .contact .eyebrow, .contact p { color: #a1a1a6; }
-
-    .contact h2 {
-      font-size: clamp(2.8rem, 7vw, 5.2rem);
-      letter-spacing: -.07em;
-      line-height: 1.02;
-      margin: 15px 0 20px;
-    }
-
+    .contact h2 { font-size: clamp(2.8rem, 7vw, 5.2rem); letter-spacing: -.07em; line-height: 1.02; margin: 15px 0 20px; }
     .contact p { max-width: 590px; margin: auto; font-size: 1.05rem; }
     .contact .actions { justify-content: center; }
     .contact .primary { color: #20201e; background: #fff; border-color: #fff; }
     .contact .primary:hover { background: #e7e7e3; }
     .contact .secondary { color: #fff; border-color: #777772; background: transparent; }
     .contact .secondary:hover { background: rgba(255,255,255,.1); border-color: #fff; }
-
-    footer {
-      background: #f0f0ed;
-      border-top: 1px solid var(--line);
-      padding: 24px 0;
-      color: #86868b;
-      font-size: .76rem;
-    }
-
+    footer { background: #f0f0ed; border-top: 1px solid var(--line); padding: 24px 0; color: #86868b; font-size: .76rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 15px; }
     footer .mono { font-weight: 700; text-align: center; white-space: nowrap; }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      filter: blur(5px);
-      transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease;
-      will-change: opacity, transform;
-    }
-
+    .reveal { opacity: 0; transform: translateY(35px); filter: blur(5px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; will-change: opacity, transform; }
     .reveal.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
-
-    @keyframes hero-enter {
-      from { opacity: 0; transform: translateY(25px); filter: blur(8px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
-
-    @keyframes profile-float {
-      0%, 100% { transform: translateY(0) rotate(2deg); }
-      50% { transform: translateY(-12px) rotate(0deg); }
-    }
-
-    @keyframes profile-pulse {
-      0%, 100% { box-shadow: 0 0 0 4px rgba(86,224,208,.10); }
-      50% { box-shadow: 0 0 0 7px rgba(86,224,208,.03); }
-    }
-
-    @keyframes menu-enter {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes hero-enter { from { opacity: 0; transform: translateY(25px); filter: blur(8px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    @keyframes profile-float { 0%, 100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-12px) rotate(0deg); } }
+    @keyframes profile-pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(86,224,208,.10); } 50% { box-shadow: 0 0 0 7px rgba(86,224,208,.03); } }
+    @keyframes menu-enter { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    #welcome-screen { position: fixed; inset: 0; background: #0b0b0f; z-index: 999999; display: flex; align-items: center; justify-content: center; overflow: hidden; opacity: 1; transition: opacity .7s ease; }
+    #welcome-screen.hide { opacity: 0; pointer-events: none; }
+    #welcome { font-size: clamp(28px, 5vw, 65px); font-weight: 800; text-align: center; color: #fff; z-index: 2; padding: 20px; }
+    .ribbon { position: absolute; top: -30px; width: 10px; height: 25px; animation: ribbonFall linear forwards; pointer-events: none; }
+    @keyframes ribbonFall { to { transform: translateY(110vh) rotate(900deg); } }
 
     @media (max-width: 1000px) {
       .wrap { width: min(100% - 40px, var(--max)); }
@@ -456,46 +171,20 @@
       .profile-code-card { width: min(100%, 360px); padding: 21px; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
     @media (max-width: 800px) {
-      .hero {
-        grid-template-columns: 1fr;
-        min-height: auto;
-        gap: 20px;
-        padding: 90px 0 65px;
-        text-align: center;
-      }
-
+      .hero { grid-template-columns: 1fr; min-height: auto; gap: 20px; padding: 90px 0 65px; text-align: center; }
       .hero-content { max-width: 650px; margin: auto; }
       .hero h1 { font-size: clamp(3.8rem, 11vw, 5.8rem); }
       .hero-lead { margin: auto; font-size: 1.05rem; }
       .hero .actions { justify-content: center; }
       .profile-visual { min-height: 360px; margin-top: 10px; }
       .profile-code-card { width: min(90%, 370px); }
-
-      .navlinks {
-        display: none;
-        position: absolute;
-        top: 54px;
-        left: 0;
-        right: 0;
-        padding: 25px 30px;
-        background: rgba(248,248,246,.98);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 15px 30px rgba(0,0,0,.05);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-      }
-
+      .navlinks { display: none; position: absolute; top: 54px; left: 0; right: 0; padding: 25px 30px; background: rgba(248,248,246,.98); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); box-shadow: 0 15px 30px rgba(0,0,0,.05); flex-direction: column; align-items: flex-start; gap: 20px; }
       .navlinks.open { display: flex; animation: menu-enter .3s ease both; }
       .menu { display: block; }
       .role { grid-template-columns: 1fr; gap: 12px; }
       .contact { padding: 95px 0; }
     }
-
     @media (max-width: 560px) {
       .wrap { width: calc(100% - 32px); }
       section { padding: 75px 0; }
@@ -510,13 +199,7 @@
       .profile-code { font-size: clamp(10px, 2.8vw, 12px); line-height: 1.9; }
       .profile-window-bar { margin-bottom: 18px; }
       .profile-status { font-size: 8px; margin-top: 17px; }
-
-      .about-grid,
-      .skills-grid,
-      .project-grid,
-      .edu-grid,
-      .award-list { grid-template-columns: 1fr; }
-
+      .about-grid, .skills-grid, .project-grid, .edu-grid, .award-list { grid-template-columns: 1fr; }
       .stat-grid { grid-template-columns: 1fr 1fr; }
       .card { padding: 23px; }
       .section-head { margin-bottom: 32px; }
@@ -525,7 +208,6 @@
       .contact h2 { font-size: clamp(2.8rem, 12vw, 4rem); }
       footer .wrap { flex-direction: column; text-align: center; }
     }
-
     @media (max-width: 360px) {
       .hero h1 { font-size: 3.1rem; }
       .profile-code-card { padding: 15px; }
@@ -534,128 +216,25 @@
       .profile-indent-2 { padding-left: 28px; }
       .btn { padding: 10px 12px; font-size: .76rem; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; filter: none; }
       .profile-code-card, .profile-pulse { animation: none; }
+      .typing-line { width: auto; border-right: 0; animation: none; }
     }
-    
-    .brand {
-    text-decoration: none;
-    color: inherit;
-    font-size: 24px;
-    font-weight: 700;
-}
-
-  .hero-title {
-    font-size: 120px;
-    font-weight: 800;
-}
-
-.typing-line {
-    display: inline-block;
-    overflow: hidden;
-    white-space: nowrap;
-    width: 0;
-    vertical-align: bottom;
-    border-right: 3px solid currentColor;
-}
-
-.line-one {
-    animation:
-        typing-first 0.5s steps(7, end) forwards,
-        blink 0.4s step-end 2,
-        hide-cursor 0s 0.5s forwards;
-}
-
-.line-two {
-    animation:
-        typing-second 0.6s steps(8, end) 0.6s forwards,
-        blink 0.4s step-end 2 0.6s,
-        hide-cursor 0s 1.2s forwards;
-}
-
-@keyframes typing-first {
-    to { width: 7ch; }
-}
-
-@keyframes typing-second {
-    to { width: 8ch; }
-}
-
-@keyframes blink {
-    50% { border-color: transparent; }
-}
-
-@keyframes hide-cursor {
-    to { border-right-color: transparent; }
-}
-#welcome-screen {
-    position: fixed;
-    inset: 0;
-    background: #0b0b0f;
-    z-index: 999999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    opacity: 1;
-    transition: opacity 0.7s ease;
-}
-
-#welcome-screen.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-
-#welcome {
-    font-size: clamp(28px, 5vw, 65px);
-    font-weight: 800;
-    text-align: center;
-    color: white;
-    z-index: 2;
-    padding: 20px;
-}
-
-.ribbon {
-    position: absolute;
-    top: -30px;
-    width: 10px;
-    height: 25px;
-    animation: ribbonFall linear forwards;
-    pointer-events: none;
-}
-
-@keyframes ribbonFall {
-    to {
-        transform: translateY(110vh) rotate(900deg);
-    }
-}
-</style>
+  </style>
 </head>
 <body>
- <div id="welcome-screen">
+  <div id="welcome-screen" aria-live="polite" aria-label="Welcome">
     <h1 id="welcome"></h1>
-</div>
-</div>
+  </div>
   <div class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#home">Rishabh Gupta</a>
       <button class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
       <div class="navlinks" id="primary-navigation">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a class="nav-cta" href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+        <a href="#projects">Projects</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Contact</a>
       </div>
     </nav>
   </div>
@@ -664,32 +243,22 @@
     <header class="hero wrap" id="home">
       <div class="hero-content">
         <div class="eyebrow">Software Quality Expert</div>
-       <h1 class="hero-title">
-    <span class="typing-line line-one">Rishabh</span>
-    <br>
-    <span class="gradient typing-line line-two">Gupta...</span>
-</h1>
-        <p class="hero-lead">
-          Building <strong>confidence in production release</strong> </p>
-          <p across web and mobile applications. </p>
+        <h1 class="hero-title"><span class="typing-line line-one">Rishabh</span><br><span class="gradient typing-line line-two">Gupta...</span></h1>
+        <p class="hero-lead">Building <strong>confidence in production release</strong> across web and mobile applications.</p>
         <div class="actions">
           <a class="btn primary" href="#experience">Explore experience <span>↘</span></a>
           <a class="btn secondary" href="mailto:rishabhguptaaf7@gmail.com">Get in touch ↗</a>
         </div>
       </div>
-
       <div class="profile-visual">
         <div class="profile-code-card">
-          <div class="profile-window-bar">
-            <span></span><span></span><span></span>
-            <small>quality.js</small>
-          </div>
+          <div class="profile-window-bar"><span></span><span></span><span></span><small>quality.js</small></div>
           <div class="profile-code">
             <div class="profile-comment">// quality is built, not assumed</div>
             <div><span class="profile-key">const</span> engineer = {</div>
             <div class="profile-indent">focus: <span class="profile-value">'Quality Engineering'</span>,</div>
             <div class="profile-indent">testing: [</div>
-               <div class="profile-indent-2"><span class="profile-value">'Plan'</span>, <span class="profile-value">'Prepare'</span>,</div>
+            <div class="profile-indent-2"><span class="profile-value">'Plan'</span>, <span class="profile-value">'Prepare'</span>,</div>
             <div class="profile-indent-2"><span class="profile-value">'Test'</span>, <span class="profile-value">'Testing'</span>,</div>
             <div class="profile-indent-2"><span class="profile-value">'Tested'</span>, <span class="profile-value">'Confidence'</span></div>
             <div class="profile-indent">],</div>
@@ -697,10 +266,7 @@
             <div class="profile-indent">mindset: <span class="profile-value">'Quality-First Leadership'</span></div>
             <div>};</div>
           </div>
-          <div class="profile-status">
-            <span class="profile-pulse"></span>
-            READY TO BUILD BETTER SOFTWARE
-          </div>
+          <div class="profile-status"><span class="profile-pulse"></span>READY TO BUILD BETTER SOFTWARE</div>
         </div>
       </div>
     </header>
@@ -708,14 +274,11 @@
     <section id="about">
       <div class="wrap">
         <div class="section-head reveal">
-          <div class="eyebrow">OVERVIEW</div>
-          <h2>Build with Logic Break with Purpose</h2>
+          <div class="eyebrow">OVERVIEW</div><h2>Build with Logic Break with Purpose</h2>
           <span class="section-note">Driven by the right mindset, powered by hard work, and strengthened by teamwork.</span>
         </div>
         <div class="about-grid">
-          <article class="card reveal">
-            <p>5+ years of progressive experience leading end-to-end quality engineering activities, including test strategy, planning, execution, defect management, reporting and stakeholder communication. Proven ability to drive cross-functional collaboration, optimize testing processes and deliver high-quality products on schedule through continuous improvement, risk-based testing and quality-driven initiatives.</p>
-          </article>
+          <article class="card reveal"><p>5+ years of progressive experience leading end-to-end quality engineering activities, including test strategy, planning, execution, defect management, reporting and stakeholder communication. Proven ability to drive cross-functional collaboration, optimize testing processes and deliver high-quality products on schedule through continuous improvement, risk-based testing and quality-driven initiatives.</p></article>
           <div class="stat-grid reveal">
             <div class="stat"><b>Experience</b><span>5+ Years of adventure</span></div>
             <div class="stat"><b>Healthcare</b><span>Domain hands-on experience</span></div>
@@ -728,180 +291,58 @@
 
     <section id="skills">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow">TOOLCHAIN</div>
-          <h2>Skills &amp; Capabilities</h2>
-          <p class="section-note">Precision through tools, technology and leadership expertise.</p>
-        </div>
+        <div class="section-head reveal"><div class="eyebrow">TOOLCHAIN</div><h2>Skills &amp; Capabilities</h2><p class="section-note">Precision through tools, technology and leadership expertise.</p></div>
         <div class="skills-grid">
-          <article class="card skill-card reveal">
-            <h3>Testing &amp; Quality</h3>
-            <p>Test planning, design, execution, validation, and defect lifecycle management.</p>
-            <div class="chips"><span class="tag">API Testing</span><span class="tag">E2E</span><span class="tag">Regression</span><span class="tag">UAT</span><span class="tag">Integration</span><span class="tag">Database</span><span class="tag">Functional</span></div>
-          </article>
-          <article class="card skill-card reveal">
-            <h3>Test Management</h3>
-            <p>Quality documentation, traceability, reporting, risk assessment, and collaboration.</p>
-            <div class="chips"><span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span><span class="tag">Zephyr</span><span class="tag">HP ALM</span><span class="tag">IBM DOORS</span></div>
-          </article>
-          <article class="card skill-card reveal">
-            <h3>Leadership</h3>
-            <p>Deading teams, aligning stakeholders and driving delivery excellence through strategic execution.</p>
-<div class="chips">
-  <span class="tag">Mentoring</span>
-  <span class="tag">Test Strategy</span>
-  <span class="tag">Planning</span>
-  <span class="tag">Process Optimization</span>
-  <span class="tag">Collaboration</span>
-  <span class="tag">Decision Making</span>
-  <span class="tag">Team Management</span>
-</div>          </article>
-          <article class="card skill-card reveal">
-            <h3>Data &amp; API Tools</h3>
-            <p>Validating service behavior, data integrity, and application workflows.</p>
-            <div class="chips"><span class="tag">Postman</span><span class="tag">SQL</span><span class="tag">MongoDB</span><span class="tag">ArangoDB</span><span class="tag">MSSQL</span><span class="tag">MySQL</span><span class="tag">Swagger</span></div>
-          </article>
-          <article class="card skill-card reveal">
-            <h3>Automation &amp; Platforms</h3>
-            <p>Exposure to automation approaches and multi-platform application testing.</p>
-            <div class="chips"><span class="tag">Selenium</span><span class="tag">Java</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Browser DevTools</span></div>
-          </article>
-          <article class="card skill-card reveal">
-            <h3>Ways of Working</h3>
-            <p>Structured delivery in collaborative, iterative product environments.</p>
-            <div class="chips"><span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">Kanban</span><span class="tag">Sprint Planning</span><span class="tag">Root Cause Analysis</span><span class="tag">GenAI</span></div>
-          </article>
+          <article class="card skill-card reveal"><h3>Testing &amp; Quality</h3><p>Test planning, design, execution, validation, and defect lifecycle management.</p><div class="chips"><span class="tag">API Testing</span><span class="tag">E2E</span><span class="tag">Regression</span><span class="tag">UAT</span><span class="tag">Integration</span><span class="tag">Database</span><span class="tag">Functional</span></div></article>
+          <article class="card skill-card reveal"><h3>Test Management</h3><p>Quality documentation, traceability, reporting, risk assessment, and collaboration.</p><div class="chips"><span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span><span class="tag">Zephyr</span><span class="tag">HP ALM</span><span class="tag">IBM DOORS</span></div></article>
+          <article class="card skill-card reveal"><h3>Leadership</h3><p>Leading teams, aligning stakeholders and driving delivery excellence through strategic execution.</p><div class="chips"><span class="tag">Mentoring</span><span class="tag">Test Strategy</span><span class="tag">Planning</span><span class="tag">Process Optimization</span><span class="tag">Collaboration</span><span class="tag">Decision Making</span><span class="tag">Team Management</span></div></article>
+          <article class="card skill-card reveal"><h3>Data &amp; API Tools</h3><p>Validating service behavior, data integrity, and application workflows.</p><div class="chips"><span class="tag">Postman</span><span class="tag">SQL</span><span class="tag">MongoDB</span><span class="tag">ArangoDB</span><span class="tag">MSSQL</span><span class="tag">MySQL</span><span class="tag">Swagger</span></div></article>
+          <article class="card skill-card reveal"><h3>Automation &amp; Platforms</h3><p>Exposure to automation approaches and multi-platform application testing.</p><div class="chips"><span class="tag">Selenium</span><span class="tag">Java</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Browser DevTools</span></div></article>
+          <article class="card skill-card reveal"><h3>Ways of Working</h3><p>Structured delivery in collaborative, iterative product environments.</p><div class="chips"><span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">Kanban</span><span class="tag">Sprint Planning</span><span class="tag">Root Cause Analysis</span><span class="tag">GenAI</span></div></article>
         </div>
       </div>
     </section>
 
     <section id="experience">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow">JOURNEY</div>
-          <h2>Career &amp; Experience</h2>
-          <p class="section-note">Measured by impact, driven by challenges and delivered with quality.</p>
-        </div>
+        <div class="section-head reveal"><div class="eyebrow">JOURNEY</div><h2>Career &amp; Experience</h2><p class="section-note">Measured by impact, driven by challenges and delivered with quality.</p></div>
         <div class="timeline">
-          <article class="card role reveal">
-            <div>
-              <div class="role-date">FEB 2026 - PRESENT</div>
-              <div class="role-place">Gurugram, Delhi NCR</div>
-            </div>
-            <div>
-              <h3>FNZ</h3>
-              <h4>Analyst Tester · Wealth Management / Fintech</h4>
-              <ul>
-                <li>Lead requirement analysis, story creation, test design, test execution, and defect management for an enterprise wealth management web application.</li>
-                <li>Use JIRA, XRAY, and Confluence for test management, defect tracking, reporting, and quality documentation.</li>
-                <li>Execute system, end-to-end, regression, API, and database testing, supporting delivery confidence and quality.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="card role reveal">
-            <div>
-              <div class="role-date">APR 2022 - FEB 2026</div>
-              <div class="role-place">Bengaluru, Karnataka</div>
-            </div>
-            <div>
-              <h3>Sutherland</h3>
-              <h4>Software Engineer · Healthcare</h4>
-              <p class="role-description">Medical mobile app for real-time ultrasound imaging · Verification Engineer</p>
-              <ul>
-                <li>Created test strategies and traceability matrices aligned with product requirements and quality standards.</li>
-                <li>Led QA for Android (v14–16) and iOS (v18–26), including compatibility, stability, UAT, and pre-production testing using HP ALM, IBM DOORS, JIRA, and Confluence.</li>
-                <li>Performed API testing with Postman and browser developer tools, plus SQL testing to validate data accuracy.</li>
-                <li>Collaborated with cross-functional teams to resolve platform-specific issues and improve test coverage visibility.</li>
-              </ul>
-              <p class="role-description role-description--spaced">Data-driven web application for medical imaging quality · Quality Analyst</p>
-              <ul>
-                <li>Developed and executed functional, regression, and integration tests; managed test cases, results, and defects through JIRA and Zephyr.</li>
-                <li>Worked across QA, development, and product teams in Agile workflows, contributing reviews and feedback to improve quality.</li>
-              </ul>
-            </div>
-          </article>
+          <article class="card role reveal"><div><div class="role-date">FEB 2026 - PRESENT</div><div class="role-place">Gurugram, Delhi NCR</div></div><div><h3>FNZ</h3><h4>Analyst Tester · Wealth Management / Fintech</h4><ul><li>Lead requirement analysis, story creation, test design, test execution, and defect management for an enterprise wealth management web application.</li><li>Use JIRA, XRAY, and Confluence for test management, defect tracking, reporting, and quality documentation.</li><li>Execute system, end-to-end, regression, API, and database testing, supporting delivery confidence and quality.</li></ul></div></article>
+          <article class="card role reveal"><div><div class="role-date">APR 2022 - FEB 2026</div><div class="role-place">Bengaluru, Karnataka</div></div><div><h3>Sutherland</h3><h4>Software Engineer · Healthcare</h4><p class="role-description">Medical mobile app for real-time ultrasound imaging · Verification Engineer</p><ul><li>Created test strategies and traceability matrices aligned with product requirements and quality standards.</li><li>Led QA for Android (v14–16) and iOS (v18–26), including compatibility, stability, UAT, and pre-production testing using HP ALM, IBM DOORS, JIRA, and Confluence.</li><li>Performed API testing with Postman and browser developer tools, plus SQL testing to validate data accuracy.</li><li>Collaborated with cross-functional teams to resolve platform-specific issues and improve test coverage visibility.</li></ul><p class="role-description role-description--spaced">Data-driven web application for medical imaging quality · Quality Analyst</p><ul><li>Developed and executed functional, regression, and integration tests; managed test cases, results, and defects through JIRA and Zephyr.</li><li>Worked across QA, development, and product teams in Agile workflows, contributing reviews and feedback to improve quality.</li></ul></div></article>
         </div>
       </div>
     </section>
 
     <section id="projects">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow">BUILDS</div>
-          <h2>Projects &amp; Domains</h2>
-          <p class="section-note">Product testing, full-stack development and leadership hands on.</p>
-        </div>
+        <div class="section-head reveal"><div class="eyebrow">BUILDS</div><h2>Projects &amp; Domains</h2><p class="section-note">Product testing, full-stack development and leadership hands on.</p></div>
         <div class="project-grid">
-          <article class="card project reveal">
-            <div><div class="project-type">Healthcare · Mobile</div><h3>Real-time Ultrasound Imaging App</h3><p>Verification and validation of a medical mobile application across Android and iOS platforms, covering compatibility, stability, and UAT testing.</p></div>
-            <div class="chips"><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">IBM DOORS</span><span class="tag">HP ALM</span></div>
-          </article>
-          <article class="card project reveal">
-            <div><div class="project-type">Healthcare · Web</div><h3>Medical Imaging Quality Analytics</h3><p>Quality testing of a data-driven web application focused on medical imaging quality, with functional, integration, and regression test coverage.</p></div>
-            <div class="chips"><span class="tag">JIRA</span><span class="tag">Zephyr</span><span class="tag">Regression</span><span class="tag">Agile</span></div>
-          </article>
-          <article class="card project reveal">
-            <div><div class="project-type">Fintech · Web</div><h3>Wealth Management Platform</h3><p>Analyst testing for an enterprise wealth management application, covering story analysis, test design, system, end-to-end, pre-production validation, API and database testing.</p></div>
-            <div class="chips"><span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span><span class="tag">API</span></div>
-          </article>
-          <article class="card project reveal">
-            <div><div class="project-type">Personal project · Full stack</div><h3>Online Book Shop</h3><p>E-commerce application concept with book search, cart, and purchase workflows. Includes inventory, user, and order management with SQL Server and API integration.</p></div>
-            <div class="chips"><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">C#</span><span class="tag">SQL</span><span class="tag">Azure</span><span class="tag">Docker</span></div>
-          </article>
+          <article class="card project reveal"><div><div class="project-type">Healthcare · Mobile</div><h3>Real-time Ultrasound Imaging App</h3><p>Verification and validation of a medical mobile application across Android and iOS platforms, covering compatibility, stability, and UAT testing.</p></div><div class="chips"><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">IBM DOORS</span><span class="tag">HP ALM</span></div></article>
+          <article class="card project reveal"><div><div class="project-type">Healthcare · Web</div><h3>Medical Imaging Quality Analytics</h3><p>Quality testing of a data-driven web application focused on medical imaging quality, with functional, integration, and regression test coverage.</p></div><div class="chips"><span class="tag">JIRA</span><span class="tag">Zephyr</span><span class="tag">Regression</span><span class="tag">Agile</span></div></article>
+          <article class="card project reveal"><div><div class="project-type">Fintech · Web</div><h3>Wealth Management Platform</h3><p>Analyst testing for an enterprise wealth management application, covering story analysis, test design, system, end-to-end, pre-production validation, API and database testing.</p></div><div class="chips"><span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span><span class="tag">API</span></div></article>
+          <article class="card project reveal"><div><div class="project-type">Personal project · Full stack</div><h3>Online Book Shop</h3><p>E-commerce application concept with book search, cart, and purchase workflows. Includes inventory, user, and order management with SQL Server and API integration.</p></div><div class="chips"><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">C#</span><span class="tag">SQL</span><span class="tag">Azure</span><span class="tag">Docker</span></div></article>
         </div>
       </div>
     </section>
 
     <section id="education">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow">FOUNDATIONS</div>
-          <h2>Education &amp; Recognition</h2>
-          <p class="section-note">Forged by challenges. Refined by precision. Engineered to last.</p>
-        </div>
+        <div class="section-head reveal"><div class="eyebrow">FOUNDATIONS</div><h2>Education &amp; Recognition</h2><p class="section-note">Forged by challenges. Refined by precision. Engineered to last.</p></div>
         <div class="edu-grid">
-          <article class="card edu-card reveal">
-            <div class="eyebrow">2015 - 2019</div>
-            <h3>Bachelor of Technology</h3>
-            <p>Computer Science and Engineering<br>Rajasthan Technical University · Kota, Rajasthan</p>
-            <p class="education-detail">Training in engineering, technology, computer science, problem-solving and critical thinking.</p>
-          </article>
-          <article class="card edu-card reveal">
-            <div class="eyebrow">DEC 2021 - MAR 2022</div>
-            <h3>Full Stack Engineering Program</h3>
-            <p>.NET and Angular Specialization<br>StackRoute, Sutherland Inc. · Bengaluru</p>
-            <p class="education-detail">Training in full-stack application design, deployment and service containerization.</p>
-          </article>
+          <article class="card edu-card reveal"><div class="eyebrow">2015 - 2019</div><h3>Bachelor of Technology</h3><p>Computer Science and Engineering<br>Rajasthan Technical University · Kota, Rajasthan</p><p class="education-detail">Training in engineering, technology, computer science, problem-solving and critical thinking.</p></article>
+          <article class="card edu-card reveal"><div class="eyebrow">DEC 2021 - MAR 2022</div><h3>Full Stack Engineering Program</h3><p>.NET and Angular Specialization<br>StackRoute, Sutherland Inc. · Bengaluru</p><p class="education-detail">Training in full-stack application design, deployment and service containerization.</p></article>
         </div>
         <h3 class="eyebrow highlights-heading">Highlights</h3>
-        <div class="award-list">
-          <div class="award reveal">Recognized for attention to detail while improving multiple requirements at early stage.</div>
-          <div class="award reveal">Recognized for effective testing and critical bug identification.</div>
-          <div class="award reveal">Contributed to team development by mentoring and promoting knowledge sharing.</div>
-          <div class="award reveal">Progressed into leading testing activities and team management.</div>
-        </div>
+        <div class="award-list"><div class="award reveal">Recognized for attention to detail while improving multiple requirements at early stage.</div><div class="award reveal">Recognized for effective testing and critical bug identification.</div><div class="award reveal">Contributed to team development by mentoring and promoting knowledge sharing.</div><div class="award reveal">Progressed into leading testing activities and team management.</div></div>
       </div>
     </section>
 
     <section id="contact" class="contact">
-      <div class="wrap reveal">
-        <h2>Let’s Normalise Quality</h2>
-        <div class="eyebrow">CONNECT</div>
-        <p>For professional opportunities, collaboration or a conversation about software quality and engineering.</p>
-        <div class="actions">
-          <a class="btn primary" href="mailto:rishabhguptaaf7@gmail.com">Email ↗</a>
-          <a class="btn secondary" href="https://www.linkedin.com/in/coder-rishabh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        </div>
-      </div>
+      <div class="wrap reveal"><h2>Let’s Normalise Quality</h2><div class="eyebrow">CONNECT</div><p>For professional opportunities, collaboration or a conversation about software quality and engineering.</p><div class="actions"><a class="btn primary" href="mailto:rishabhguptaaf7@gmail.com">Email ↗</a><a class="btn secondary" href="https://www.linkedin.com/in/coder-rishabh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>© <span id="year"></span> Rishabh Gupta</span>
-      <span class="mono">DESIGNED WITH INTENT · TESTED WITH CARE · RELEASE WITH CONFIDENCE</span>
-    </div>
-  </footer>
+  <footer><div class="wrap"><span>© <span id="year"></span> Rishabh Gupta</span><span class="mono">DESIGNED WITH INTENT · TESTED WITH CARE · RELEASE WITH CONFIDENCE</span></div></footer>
 
   <script>
     const menuButton = document.querySelector('.menu');
@@ -920,21 +361,14 @@
         menuButton.setAttribute('aria-expanded', String(isOpen));
       });
 
-      navigation.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => closeNavigation());
-      });
+      navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeNavigation()));
 
       document.addEventListener('click', event => {
-        if (!navigation.classList.contains('open')) return;
-        if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
-          closeNavigation();
-        }
+        if (navigation.classList.contains('open') && !navigation.contains(event.target) && !menuButton.contains(event.target)) closeNavigation();
       });
 
       document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && navigation.classList.contains('open')) {
-          closeNavigation({ returnFocus: true });
-        }
+        if (event.key === 'Escape' && navigation.classList.contains('open')) closeNavigation({ returnFocus: true });
       });
     }
 
@@ -942,7 +376,6 @@
     if (yearElement) yearElement.textContent = new Date().getFullYear();
 
     const revealElements = document.querySelectorAll('.reveal');
-
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -961,78 +394,48 @@
       revealElements.forEach(element => element.classList.add('visible'));
     }
 
-document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();
-});
+    // Always dismiss the overlay after a deadline, even if an animation step fails.
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const welcomeText = document.getElementById('welcome');
 
-document.addEventListener('keydown', function(e) {
-    const key = e.key.toLowerCase();
+    if (welcomeScreen) {
+      const dismissWelcome = window.setTimeout(() => {
+        welcomeScreen.classList.add('hide');
+        window.setTimeout(() => welcomeScreen.remove(), 750);
+      }, 4000);
 
-    if (
-        e.key === 'F12' ||
-        (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
-        (e.ctrlKey && key === 'u')
-    ) {
-        e.preventDefault();
-        e.stopPropagation();
-    }
-});
-    document.addEventListener("DOMContentLoaded", () => {
-
-// Welcome Celebration Animation
-const screen = document.getElementById('welcome-screen');
-const text = document.getElementById('welcome');
-
-if (screen && text) {
-
-    const message = "Welcome!";
-    let i = 0;
-
-    // Typing animation
-    function typeText() {
-        if (i < message.length) {
-            text.textContent += message.charAt(i);
-            i++;
-            setTimeout(typeText, 55);
+      try {
+        if (welcomeText) {
+          const message = 'Welcome!';
+          let characterIndex = 0;
+          const typeNextCharacter = () => {
+            if (!welcomeText.isConnected || characterIndex >= message.length) return;
+            welcomeText.textContent += message.charAt(characterIndex++);
+            window.setTimeout(typeNextCharacter, 55);
+          };
+          typeNextCharacter();
         }
+
+        const ribbonColors = ['#ff4757', '#ffa502', '#2ed573', '#1e90ff', '#e056fd', '#f9ca24'];
+        const ribbonFragment = document.createDocumentFragment();
+        for (let index = 0; index < 150; index++) {
+          const ribbon = document.createElement('span');
+          ribbon.className = 'ribbon';
+          ribbon.setAttribute('aria-hidden', 'true');
+          ribbon.style.left = `${Math.random() * 100}vw`;
+          ribbon.style.backgroundColor = ribbonColors[Math.floor(Math.random() * ribbonColors.length)];
+          ribbon.style.animationDuration = `${2 + Math.random() * 2}s`;
+          ribbon.style.animationDelay = `${Math.random() * 0.8}s`;
+          ribbonFragment.appendChild(ribbon);
+        }
+        welcomeScreen.appendChild(ribbonFragment);
+      } catch (error) {
+        window.clearTimeout(dismissWelcome);
+        welcomeScreen.classList.add('hide');
+        window.setTimeout(() => welcomeScreen.remove(), 750);
+        console.error('Welcome animation failed:', error);
+      }
     }
-
-    // Create celebration ribbons
-    const colors = [
-        "#ff4757", "#ffa502", "#2ed573",
-        "#1e90ff", "#e056fd", "#f9ca24"
-    ];
-
-    for (let i = 0; i < 150; i++) {
-        const ribbon = document.createElement('div');
-
-        ribbon.className = 'ribbon';
-        ribbon.style.left = Math.random() * 100 + 'vw';
-        ribbon.style.backgroundColor =
-            colors[Math.floor(Math.random() * colors.length)];
-
-        ribbon.style.animationDuration =
-            (2 + Math.random() * 2) + 's';
-
-        ribbon.style.animationDelay =
-            Math.random() * 0.8 + 's';
-
-        screen.appendChild(ribbon);
-    }
-
-    // Start typing
-    typeText();
-
-    // Hide celebration after 4 seconds
-    setTimeout(() => {
-        screen.classList.add('hide');
-
-        setTimeout(() => {
-            screen.remove();
-        }, 700);
-
-    }, 4000);
-}
   </script>
 </body>
 </html>
