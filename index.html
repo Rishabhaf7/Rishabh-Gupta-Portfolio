@@ -270,24 +270,249 @@
         </div>
 
       </div>
-      <!-- <div class="visual" aria-label="Decorative code profile card">
-        <div class="orb"></div>
-        <div class="code-card">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <div class="code">
-            <div><span class="comment">// quality is built, not assumed</span></div>
-            <div><span class="key">const</span> engineer = {</div>
-            <div>&nbsp;&nbsp;focus: <span class="value">'Quality Engineering'</span>,</div>
-            <div>&nbsp;&nbsp;testing: [</div>
-            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">'API'</span>, <span class="value">'E2E'</span>,</div>
-            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">'Regression'</span>, <span class="value">'Database'</span></div>
-            <div>&nbsp;&nbsp;],</div>
-            <div>&nbsp;&nbsp;mindset: <span class="value">'Continuous improvement'</span></div>
-            <div>};</div>
-          </div>
-          <div class="status"><span class="pulse"></span> READY TO BUILD BETTER SOFTWARE</div>
-        </div>
-      </div> -->
+     
+<!-- Decorative Code Profile Card -->
+<div class="profile-visual">
+  <div class="profile-orb"></div>
+
+  <div class="profile-code-card">
+    <div class="profile-window-bar">
+      <span></span>
+      <span></span>
+      <span></span>
+      <small>quality.js</small>
+    </div>
+
+    <div class="profile-code">
+      <div class="profile-comment">// quality is built, not assumed</div>
+
+      <div>
+        <span class="profile-key">const</span>
+        engineer = {
+      </div>
+
+      <div class="profile-indent">
+        focus:
+        <span class="profile-value">'Quality Engineering'</span>,
+      </div>
+
+      <div class="profile-indent">testing: [</div>
+
+      <div class="profile-indent-2">
+        <span class="profile-value">'API'</span>,
+        <span class="profile-value">'E2E'</span>,
+      </div>
+
+      <div class="profile-indent-2">
+        <span class="profile-value">'Regression'</span>,
+        <span class="profile-value">'Database'</span>
+      </div>
+
+      <div class="profile-indent">],</div>
+
+      <div class="profile-indent">
+        mindset:
+        <span class="profile-value">'Continuous improvement'</span>
+      </div>
+
+      <div>};</div>
+    </div>
+
+    <div class="profile-status">
+      <span class="profile-pulse"></span>
+      READY TO BUILD BETTER SOFTWARE
+    </div>
+  </div>
+</div>
+
+<style>
+/* Decorative Code Profile Card */
+.profile-visual {
+  position: relative;
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+/* Background glow */
+.profile-orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(86, 224, 208, .22),
+    rgba(98, 168, 255, .10) 45%,
+    transparent 70%
+  );
+  filter: blur(5px);
+  z-index: -1;
+}
+
+/* Floating editor window */
+.profile-code-card {
+  position: relative;
+  width: min(100%, 390px);
+  padding: 23px;
+  border-radius: 16px;
+
+  background: rgba(16, 24, 42, .88);
+  border: 1px solid rgba(136, 171, 225, .25);
+
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, .30),
+    inset 0 1px 0 rgba(255, 255, 255, .04);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  transform: rotate(2deg);
+  animation: profile-float 5s ease-in-out infinite;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.profile-code-card:hover {
+  border-color: rgba(160, 180, 205, .45);
+  box-shadow: 0 32px 100px rgba(0, 0, 0, .4);
+}
+
+/* Window header */
+.profile-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 25px;
+}
+
+.profile-window-bar > span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.profile-window-bar > span:nth-child(1) {
+  background: #ff7f8a;
+}
+
+.profile-window-bar > span:nth-child(2) {
+  background: #f3c66b;
+}
+
+.profile-window-bar > span:nth-child(3) {
+  background: #64d9b5;
+}
+
+.profile-window-bar small {
+  margin-left: auto;
+  color: #8291a8;
+  font: 11px "DM Mono", monospace;
+}
+
+/* Code typography */
+.profile-code {
+  color: #a9bad4;
+  font: 13px/2 "DM Mono", monospace;
+  white-space: nowrap;
+}
+
+.profile-comment {
+  color: #71829e;
+}
+
+.profile-key {
+  color: #9bbcff;
+}
+
+.profile-value {
+  color: #78dcca;
+}
+
+.profile-indent {
+  padding-left: 22px;
+}
+
+.profile-indent-2 {
+  padding-left: 42px;
+}
+
+/* Bottom status */
+.profile-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 23px;
+
+  color: #c2d0e5;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: .04em;
+}
+
+.profile-pulse {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #78dcca;
+  box-shadow: 0 0 0 5px rgba(86, 224, 208, .12);
+
+  animation: profile-pulse 2s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes profile-float {
+  0%, 100% {
+    transform: translateY(0) rotate(2deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(0deg);
+  }
+}
+
+@keyframes profile-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(86, 224, 208, .10);
+  }
+
+  50% {
+    box-shadow: 0 0 0 7px rgba(86, 224, 208, .03);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .profile-visual {
+    min-height: 320px;
+    padding: 15px;
+  }
+
+  .profile-code-card {
+    width: min(100%, 360px);
+    padding: 20px;
+  }
+
+  .profile-code {
+    font-size: 11px;
+  }
+
+  .profile-orb {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .profile-code-card,
+  .profile-pulse {
+    animation: none;
+  }
+}
+</style>
+
     </header>
 
     <section id="about">
@@ -363,14 +588,14 @@
       <div class="wrap">
         <div class="section-head reveal"><div><div class="eyebrow">Background</div><h2>Education & Recognition</h2></div></div>
         <div class="edu-grid">
-          <article class="card edu-card reveal"><div class="eyebrow">2015 — 2019</div><h3>Bachelor of Technology</h3><p>Computer Science and Engineering<br>Rajasthan Technical University · Kota, Rajasthan</p><p style="margin-top:10px">Training in enginering, technology, computer science, Problem-Solving and Critical Thinking.</p></article>
+          <article class="card edu-card reveal"><div class="eyebrow">2015 — 2019</div><h3>Bachelor of Technology</h3><p>Computer Science and Engineering<br>Rajasthan Technical University · Kota, Rajasthan</p><p style="margin-top:10px">Training in enginering, technology, computer science, problem-solving and critical thinking.</p></article>
           <article class="card edu-card reveal"><div class="eyebrow">DEC 2021 — MAR 2022</div><h3>Full Stack Engineering Program</h3><p>.NET and Angular Specialization<br>StackRoute, Sutherland Inc. · Bengaluru</p><p style="margin-top:10px">Training in full-stack application design, deployment and service containerization.</p></article>
         </div>
         <div style="margin:30px 0 14px" class="eyebrow">Highlights</div>
         <div class="award-list">
-          <div class="award reveal">Recognized for attention to detail in identifying gaps and improving multiple requirements.</div>
+          <div class="award reveal">Recognized for attention to detail while improving multiple requirements.</div>
           <div class="award reveal">Recognized for effective testing and critical bug identification.</div>
-          <div class="award reveal">Contributed to team development by mentoring junior colleagues and promoting knowledge sharing.</div>
+          <div class="award reveal">Contributed to team development by mentoring and promoting knowledge sharing.</div>
           <div class="award reveal">Progressed into leading testing activities and improving delivery quality.</div>
         </div>
       </div>
@@ -378,8 +603,8 @@
 
     <section id="contact" class="contact">
       <div class="wrap reveal">
-        <div class="eyebrow">Contact</div>
-        <h2>Let’s Normalise<br><span class="gradient">Quality</span></h2>
+       <h2>Let’s Normalise<br><span class="gradient">Quality</span></h2>
+         <div class="eyebrow">Contact</div>
         <p>For professional opportunities, collaboration or a conversation about software quality and engineering.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:rishabhguptaaf7@gmail.com">rishabhguptaaf7@gmail.com ↗</a>
