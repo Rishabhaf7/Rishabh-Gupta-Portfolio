@@ -568,20 +568,18 @@
     border-right: 3px solid currentColor;
 }
 
-/* First line */
-.line-one {
+..line-one {
     animation:
-        typing-first 1.2s steps(7, end) forwards,
-        blink 0.7s step-end 3,
-        hide-cursor 0s 1.2s forwards;
+        typing-first 0.5s steps(7, end) forwards,
+        blink 0.4s step-end 2,
+        hide-cursor 0s 0.5s forwards;
 }
 
-/* Second line */
 .line-two {
     animation:
-        typing-second 1.5s steps(8, end) 1.3s forwards,
-        blink 0.7s step-end 3 1.3s,
-        hide-cursor 0s 2.8s forwards;
+        typing-second 0.6s steps(8, end) 0.6s forwards,
+        blink 0.4s step-end 2 0.6s,
+        hide-cursor 0s 1.2s forwards;
 }
 
 @keyframes typing-first {
@@ -599,9 +597,55 @@
 @keyframes hide-cursor {
     to { border-right-color: transparent; }
 }
+
+    #welcome-screen {
+    position: fixed;
+    inset: 0;
+    background: #0b0b0f;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.6s ease;
+}
+
+#welcome-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#welcome {
+    font-size: clamp(28px, 5vw, 65px);
+    font-weight: 800;
+    text-align: center;
+    color: white;
+    z-index: 2;
+    padding: 20px;
+}
+
+.ribbon {
+    position: absolute;
+    top: -30px;
+    width: 10px;
+    height: 25px;
+    animation: ribbonFall linear forwards;
+}
+
+@keyframes ribbonFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(900deg);
+    }
+}
   </style>
 </head>
 <body>
+  <div id="welcome-screen">
+    <h1 id="welcome"></h1>
+</div>
   <div class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#home">Rishabh Gupta</a>
@@ -627,9 +671,8 @@
     <span class="gradient typing-line line-two">Gupta...</span>
 </h1>
         <p class="hero-lead">
-          Building <strong>confidence in production release</strong>
-          across web and mobile applications.
-        </p>
+          Building <strong>confidence in production release</strong> </p>
+          <p across web and mobile applications. </p>
         <div class="actions">
           <a class="btn primary" href="#experience">Explore experience <span>↘</span></a>
           <a class="btn secondary" href="mailto:rishabhguptaaf7@gmail.com">Get in touch ↗</a>
@@ -703,14 +746,21 @@
             <div class="chips"><span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span><span class="tag">Zephyr</span><span class="tag">HP ALM</span><span class="tag">IBM DOORS</span></div>
           </article>
           <article class="card skill-card reveal">
-            <h3>Development</h3>
-            <p>Front-end and back-end foundations for understanding application architecture.</p>
-            <div class="chips"><span class="tag">Angular</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span></div>
-          </article>
+            <h3>Leadership</h3>
+            <p>Deading teams, aligning stakeholders and driving delivery excellence through strategic execution.</p>
+<div class="chips">
+  <span class="tag">Mentoring</span>
+  <span class="tag">Test Strategy</span>
+  <span class="tag">Planning</span>
+  <span class="tag">Process Optimization</span>
+  <span class="tag">Collaboration</span>
+  <span class="tag">Decision Making</span>
+  <span class="tag">Team Management</span>
+</div>          </article>
           <article class="card skill-card reveal">
             <h3>Data &amp; API Tools</h3>
             <p>Validating service behavior, data integrity, and application workflows.</p>
-            <div class="chips"><span class="tag">Postman</span><span class="tag">SQL</span><span class="tag">MongoDB</span><span class="tag">ArangoDB</span><span class="tag">MSSQL</span><span class="tag">MySQL</span></div>
+            <div class="chips"><span class="tag">Postman</span><span class="tag">SQL</span><span class="tag">MongoDB</span><span class="tag">ArangoDB</span><span class="tag">MSSQL</span><span class="tag">MySQL</span><span class="tag">Swagger</span></div>
           </article>
           <article class="card skill-card reveal">
             <h3>Automation &amp; Platforms</h3>
@@ -927,6 +977,56 @@ document.addEventListener('keydown', function(e) {
         e.preventDefault();
         e.stopPropagation();
     }
+});
+    document.addEventListener("DOMContentLoaded", () => {
+
+    const screen = document.getElementById("welcome-screen");
+    const text = document.getElementById("welcome-text");
+
+    const message = "Welcome, I'm Rishabh Gupta!";
+    let i = 0;
+
+    // Typing animation
+    function typeText() {
+        if (i < message.length) {
+            text.textContent += message.charAt(i);
+            i++;
+            setTimeout(typeText, 55);
+        }
+    }
+
+    // Celebration ribbons
+    const colors = [
+        "#ff4757", "#ffa502", "#2ed573",
+        "#1e90ff", "#e056fd", "#f9ca24"
+    ];
+
+    for (let i = 0; i < 150; i++) {
+        const ribbon = document.createElement("div");
+
+        ribbon.className = "ribbon";
+        ribbon.style.left = Math.random() * 100 + "vw";
+        ribbon.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        ribbon.style.animationDuration =
+            (2 + Math.random() * 2) + "s";
+
+        ribbon.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        screen.appendChild(ribbon);
+    }
+
+    typeText();
+
+    // Hide after 3 seconds
+    setTimeout(() => {
+        screen.classList.add("hide");
+
+        setTimeout(() => screen.remove(), 700);
+    }, 3000);
+
 });
   </script>
 </body>
