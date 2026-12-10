@@ -157,11 +157,13 @@
     @keyframes profile-float { 0%, 100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-12px) rotate(0deg); } }
     @keyframes profile-pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(86,224,208,.10); } 50% { box-shadow: 0 0 0 7px rgba(86,224,208,.03); } }
     @keyframes menu-enter { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-    #welcome-screen { position: fixed; inset: 0; background: #0b0b0f; z-index: 999999; display: flex; align-items: center; justify-content: center; overflow: hidden; opacity: 1; transition: opacity .7s ease; }
-    #welcome-screen.hide { opacity: 0; pointer-events: none; }
-    #welcome { font-size: clamp(28px, 5vw, 65px); font-weight: 800; text-align: center; color: #fff; z-index: 2; padding: 20px; }
-    .ribbon { position: absolute; top: -30px; width: 10px; height: 25px; animation: ribbonFall linear forwards; pointer-events: none; }
-    @keyframes ribbonFall { to { transform: translateY(110vh) rotate(900deg); } }
+    #ribbon-layer { position: fixed; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
+    .ribbon { position: absolute; top: -30px; width: var(--ribbon-width, 9px); height: var(--ribbon-height, 18px); border-radius: 2px; opacity: .9; animation: ribbonFall var(--ribbon-duration, 2.8s) cubic-bezier(.25,.65,.45,1) var(--ribbon-delay, 0s) forwards; will-change: transform, opacity; }
+    @keyframes ribbonFall {
+      0% { transform: translate3d(0, -4vh, 0) rotate(0deg); opacity: 0; }
+      8% { opacity: .9; }
+      100% { transform: translate3d(var(--ribbon-drift, 0px), 112vh, 0) rotate(var(--ribbon-spin, 720deg)); opacity: 0; }
+    }
 
     @media (max-width: 1000px) {
       .wrap { width: min(100% - 40px, var(--max)); }
@@ -225,9 +227,7 @@
   </style>
 </head>
 <body>
-  <div id="welcome-screen" aria-live="polite" aria-label="Welcome">
-    <h1 id="welcome"></h1>
-  </div>
+  <div id="ribbon-layer" aria-hidden="true"></div>
   <div class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#home">Rishabh Gupta</a>
@@ -394,47 +394,30 @@
       revealElements.forEach(element => element.classList.add('visible'));
     }
 
-    // Always dismiss the overlay after a deadline, even if an animation step fails.
-    const welcomeScreen = document.getElementById('welcome-screen');
-    const welcomeText = document.getElementById('welcome');
+    const ribbonLayer = document.getElementById('ribbon-layer');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (welcomeScreen) {
-      const dismissWelcome = window.setTimeout(() => {
-        welcomeScreen.classList.add('hide');
-        window.setTimeout(() => welcomeScreen.remove(), 750);
-      }, 4000);
+    if (ribbonLayer && !prefersReducedMotion) {
+      const ribbonColors = ['#ff4d6d', '#ff8c42', '#ffd166', '#06d6a0', '#00b4d8', '#7b61ff', '#f15bb5'];
+      const ribbonFragment = document.createDocumentFragment();
 
-      try {
-        if (welcomeText) {
-          const message = 'Welcome!';
-          let characterIndex = 0;
-          const typeNextCharacter = () => {
-            if (!welcomeText.isConnected || characterIndex >= message.length) return;
-            welcomeText.textContent += message.charAt(characterIndex++);
-            window.setTimeout(typeNextCharacter, 55);
-          };
-          typeNextCharacter();
-        }
-
-        const ribbonColors = ['#ff4757', '#ffa502', '#2ed573', '#1e90ff', '#e056fd', '#f9ca24'];
-        const ribbonFragment = document.createDocumentFragment();
-        for (let index = 0; index < 150; index++) {
-          const ribbon = document.createElement('span');
-          ribbon.className = 'ribbon';
-          ribbon.setAttribute('aria-hidden', 'true');
-          ribbon.style.left = `${Math.random() * 100}vw`;
-          ribbon.style.backgroundColor = ribbonColors[Math.floor(Math.random() * ribbonColors.length)];
-          ribbon.style.animationDuration = `${2 + Math.random() * 2}s`;
-          ribbon.style.animationDelay = `${Math.random() * 0.8}s`;
-          ribbonFragment.appendChild(ribbon);
-        }
-        welcomeScreen.appendChild(ribbonFragment);
-      } catch (error) {
-        window.clearTimeout(dismissWelcome);
-        welcomeScreen.classList.add('hide');
-        window.setTimeout(() => welcomeScreen.remove(), 750);
-        console.error('Welcome animation failed:', error);
+      for (let index = 0; index < 100; index++) {
+        const ribbon = document.createElement('span');
+        const duration = 2.4 + Math.random() * 1.2;
+        ribbon.className = 'ribbon';
+        ribbon.style.left = `${Math.random() * 100}vw`;
+        ribbon.style.backgroundColor = ribbonColors[Math.floor(Math.random() * ribbonColors.length)];
+        ribbon.style.setProperty('--ribbon-width', `${6 + Math.random() * 7}px`);
+        ribbon.style.setProperty('--ribbon-height', `${12 + Math.random() * 14}px`);
+        ribbon.style.setProperty('--ribbon-duration', `${duration}s`);
+        ribbon.style.setProperty('--ribbon-delay', `${Math.random() * 0.55}s`);
+        ribbon.style.setProperty('--ribbon-drift', `${Math.round((Math.random() - 0.5) * 180)}px`);
+        ribbon.style.setProperty('--ribbon-spin', `${Math.round(540 + Math.random() * 900)}deg`);
+        ribbonFragment.appendChild(ribbon);
       }
+
+      ribbonLayer.appendChild(ribbonFragment);
+      window.setTimeout(() => ribbonLayer.replaceChildren(), 4500);
     }
   </script>
 </body>
