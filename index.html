@@ -3,132 +3,253 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1b">
+  <meta name="theme-color" content="#f5f5f3">
   <meta name="description" content="Rishabh Gupta — Software Quality Engineer and Analyst Tester specializing in test strategy, API testing, automation, and full-stack development.">
-  <title>Rishabh Gupta | Software Quality Engineer</title>
+  <title>Rishabh Gupta — Software Quality Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080d1b; --panel: #10182a; --panel2: #131f35; --text: #edf3ff;
-      --muted: #9aa9c2; --line: rgba(166,190,230,.15); --blue: #62a8ff;
-      --cyan: #56e0d0; --violet: #a78bfa; --max: 1160px;
+      --bg: #f5f5f7; --panel: #ffffff; --panel2: #eeeeF1; --text: #1d1d1f;
+      --muted: #6e6e73; --line: rgba(0,0,0,.09); --blue: #0071e3;
+      --cyan: #0071e3; --violet: #6e6e73; --max: 1120px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0; color: var(--text); background:
-      radial-gradient(ellipse at 80% 0%, rgba(81,112,220,.17), transparent 34rem),
-      radial-gradient(ellipse at 0% 42%, rgba(42,190,184,.08), transparent 30rem), var(--bg);
-      font-family: Manrope, sans-serif; line-height: 1.7;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { margin: 0; color: var(--text); background: var(--bg); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
     a { color: inherit; text-decoration: none; }
-    .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; }
-    .mono, .eyebrow, .tag, .nav-label { font-family: "DM Mono", monospace; }
-    .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(8,13,27,.82); border-bottom: 1px solid var(--line); }
-    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-weight: 800; letter-spacing: -.06em; font-size: 1.15rem; }
-    .brand span { color: var(--cyan); }
-    .navlinks { display: flex; gap: 25px; align-items: center; color: var(--muted); font-size: .84rem; }
-    .navlinks a:hover, .text-link:hover { color: var(--cyan); }
-    .nav-cta { color: var(--text)!important; border: 1px solid rgba(98,168,255,.5); padding: 8px 14px; border-radius: 7px; }
-    .menu { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); padding: 8px 11px; border-radius: 8px; }
-    .hero { min-height: 690px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 55px; align-items: center; padding: 86px 0 95px; }
-    .eyebrow { color: var(--cyan); font-size: .76rem; letter-spacing: .15em; text-transform: uppercase; }
-    h1 { font-size: clamp(3.1rem, 7vw, 6.3rem); line-height: .99; letter-spacing: -.075em; margin: 20px 0 24px; }
-    h1 .gradient { background: linear-gradient(100deg, #f3f7ff 10%, #8bbcff 55%, #6de5d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero-lead { color: #bdc9dc; font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 650px; }
-    .hero-lead strong { color: var(--text); font-weight: 700; }
-    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
-    .btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 8px; font-weight: 700; font-size: .9rem; transition: transform .2s, border-color .2s; }
-    .btn:hover { transform: translateY(-3px); }
-    .primary { color: #07101e; background: linear-gradient(110deg, var(--cyan), #8bbcff); }
-    .secondary { border: 1px solid var(--line); background: rgba(255,255,255,.025); }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 34px; color: var(--muted); font-size: .82rem; }
-    .hero-meta span::before { content: "↗"; color: var(--cyan); margin-right: 7px; }
-    .visual { position: relative; min-height: 390px; display: grid; place-items: center; }
-    .orb { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(86,224,208,.24), rgba(98,168,255,.1) 45%, transparent 70%); filter: blur(3px); }
-    .code-card { position: relative; width: min(100%, 390px); background: rgba(16,24,42,.88); border: 1px solid rgba(136,171,225,.25); border-radius: 16px; padding: 22px; box-shadow: 0 28px 90px rgba(0,0,0,.38); transform: rotate(2deg); }
-    .dots { display: flex; gap: 7px; margin-bottom: 24px; }
-    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #52627d; }
-    .dots i:first-child { background: #ff7f8a; } .dots i:nth-child(2) { background: #f3c66b; } .dots i:nth-child(3) { background: #64d9b5; }
-    .code { font: .86rem/2 "DM Mono", monospace; color: #a9bad4; }
-    .code .key { color: #8bbcff; } .code .value { color: #78e0cb; } .code .comment { color: #6c7e9c; }
-    .status { display: flex; align-items: center; gap: 9px; margin-top: 22px; color: #c2d0e5; font: .72rem "DM Mono", monospace; }
-    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 5px rgba(86,224,208,.12); }
-    section { padding: 88px 0; border-top: 1px solid var(--line); }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 36px; }
-    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.06em; line-height: 1.1; margin: 9px 0 0; }
-    .section-note { max-width: 390px; color: var(--muted); font-size: .9rem; }
-    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
-    .card { background: linear-gradient(145deg, rgba(19,31,53,.9), rgba(13,21,38,.92)); border: 1px solid var(--line); border-radius: 14px; padding: 27px; }
-    .card p { color: #b2bfd3; margin: 0; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .mono, .eyebrow, .tag, .nav-label { font-family: Inter, sans-serif; }
+    .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(180%) blur(18px); background: rgba(250,250,252,.82); border-bottom: 1px solid rgba(0,0,0,.07); }
+    .nav { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 700; letter-spacing: -.035em; font-size: .95rem; }
+    .navlinks { display: flex; gap: 25px; align-items: center; color: #424245; font-size: .78rem; }
+    .navlinks a:hover { color: var(--blue); }
+    .nav-cta { color: var(--blue)!important; }
+    .menu { display: none; border: 1px solid var(--line); color: var(--text); background: white; padding: 7px 12px; border-radius: 20px; }
+    .hero { min-height: 700px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 100px 0 85px; }
+    .eyebrow { color: #6e6e73; font-size: .78rem; letter-spacing: .02em; }
+    h1 { font-size: clamp(3.6rem, 9vw, 7.5rem); line-height: .98; letter-spacing: -.075em; margin: 22px 0 20px; font-weight: 700; }
+    h1 .gradient { color: #1d1d1f; background: none; }
+    .hero-lead { color: #6e6e73; font-size: clamp(1.08rem, 2vw, 1.35rem); max-width: 760px; margin: 0 auto; }
+    .hero-lead strong { color: #1d1d1f; font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 19px; border-radius: 999px; font-weight: 500; font-size: .9rem; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .primary { color: white; background: var(--blue); }
+    .primary:hover { background: #0077ed; }
+    .secondary { color: var(--blue); border: 1px solid var(--blue); background: transparent; }
+    .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 25px; color: #6e6e73; font-size: .82rem; }
+    .visual { width: min(100%, 930px); min-height: 320px; margin-top: 65px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(145deg, #e5e5ea, #fafafd 58%, #dfe8f5); overflow: hidden; }
+    .orb { position: absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(0,113,227,.15), transparent 68%); }
+    .code-card { position: relative; width: min(90%, 470px); background: rgba(255,255,255,.84); border: 1px solid rgba(0,0,0,.08); border-radius: 18px; padding: 24px 28px; box-shadow: 0 24px 70px rgba(0,0,0,.10); text-align: left; }
+    .dots { display: flex; gap: 7px; margin-bottom: 18px; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #c6c6cb; }
+    .dots i:first-child { background: #ff6259; } .dots i:nth-child(2) { background: #ffbd2e; } .dots i:nth-child(3) { background: #28c840; }
+    .code { font: .82rem/1.9 ui-monospace, SFMono-Regular, Menlo, monospace; color: #515154; }
+    .code .key { color: #0066cc; } .code .value { color: #16805d; } .code .comment { color: #8b8b90; }
+    .status { display: flex; align-items: center; gap: 9px; margin-top: 18px; color: #6e6e73; font: .7rem ui-monospace, monospace; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: #28a879; }
+    section { padding: 100px 0; }
+    section:nth-of-type(even) { background: #fff; }
+    .section-head { text-align: center; margin: 0 auto 48px; max-width: 760px; }
+    .section-head h2 { font-size: clamp(2.3rem, 5vw, 4.1rem); letter-spacing: -.065em; line-height: 1.05; margin: 12px 0; font-weight: 700; }
+    .section-note { color: var(--muted); font-size: 1.05rem; max-width: 620px; margin: 14px auto 0; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .card { background: var(--panel); border: 1px solid rgba(0,0,0,.055); border-radius: 20px; padding: 30px; box-shadow: 0 8px 30px rgba(0,0,0,.035); }
+    .card p { color: #6e6e73; margin: 0; }
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .stat { padding: 20px; border-radius: 12px; background: rgba(255,255,255,.025); border: 1px solid var(--line); }
-    .stat b { display: block; font-size: 1.8rem; letter-spacing: -.06em; color: var(--cyan); }
-    .stat span { color: var(--muted); font-size: .77rem; }
+    .stat { padding: 22px; border-radius: 16px; background: #f5f5f7; }
+    .stat b { display: block; font-size: 2rem; letter-spacing: -.06em; color: #1d1d1f; }
+    .stat span { color: #6e6e73; font-size: .8rem; }
     .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .skill-card h3 { margin: 0 0 16px; font-size: 1rem; }
-    .skill-card p { color: var(--muted); font-size: .88rem; margin: 0; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
-    .tag { font-size: .7rem; padding: 6px 9px; border-radius: 6px; color: #c7d8f2; border: 1px solid rgba(132,168,222,.2); background: rgba(98,168,255,.06); }
-    .timeline { display: grid; gap: 18px; }
-    .role { display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 27px; }
-    .role-date { color: var(--cyan); font: .75rem "DM Mono", monospace; }
-    .role-place { color: var(--muted); font-size: .8rem; margin-top: 7px; }
-    .role h3 { margin: 0; font-size: 1.25rem; }
-    .role h4 { color: #b7c9e4; font-size: .9rem; margin: 4px 0 15px; font-weight: 600; }
-    .role ul { color: #aebbd0; padding-left: 18px; margin: 0; }
+    .skill-card h3 { margin: 0 0 13px; font-size: 1.05rem; }
+    .skill-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tag { font-size: .72rem; padding: 6px 10px; border-radius: 999px; color: #424245; border: 1px solid #e1e1e5; background: #f5f5f7; }
+    .timeline { display: grid; gap: 16px; max-width: 940px; margin: auto; }
+    .role { display: grid; grid-template-columns: 190px 1fr; gap: 28px; }
+    .role-date { color: var(--blue); font-size: .78rem; font-weight: 600; }
+    .role-place { color: var(--muted); font-size: .82rem; margin-top: 6px; }
+    .role h3 { margin: 0; font-size: 1.3rem; }
+    .role h4 { color: #515154; font-size: .92rem; margin: 4px 0 15px; font-weight: 600; }
+    .role ul { color: #6e6e73; padding-left: 19px; margin: 0; }
     .role li { margin: 8px 0; }
     .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .project { min-height: 255px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
-    .project::after { content: ""; position: absolute; width: 180px; height: 180px; right: -75px; top: -75px; border-radius: 50%; background: rgba(98,168,255,.09); }
-    .project-type { color: var(--cyan); font: .72rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .12em; }
-    .project h3 { font-size: 1.35rem; margin: 10px 0; }
-    .project p { color: var(--muted); font-size: .9rem; max-width: 560px; }
-    .project .chips { margin-top: 17px; }
+    .project { min-height: 275px; display: flex; flex-direction: column; justify-content: space-between; background: #f5f5f7; border: 0; box-shadow: none; }
+    .project-type { color: var(--blue); font-size: .75rem; font-weight: 600; }
+    .project h3 { font-size: 1.5rem; margin: 12px 0; letter-spacing: -.04em; }
+    .project p { color: var(--muted); font-size: .95rem; }
     .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .edu-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
-    .edu-card p { color: var(--muted); margin: 0; font-size: .87rem; }
+    .edu-card h3 { margin: 8px 0 6px; font-size: 1.12rem; }
+    .edu-card p { color: var(--muted); margin: 0; font-size: .9rem; }
     .award-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .award { padding: 17px 19px; border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 10px; color: #b9c6da; font-size: .88rem; }
-    .award::before { content: "✦"; color: var(--cyan); margin-right: 10px; }
-    .contact { text-align: center; padding: 100px 0 110px; }
-    .contact h2 { font-size: clamp(2.5rem, 6vw, 4.6rem); letter-spacing: -.07em; line-height: 1.05; margin: 12px 0 20px; }
-    .contact p { color: var(--muted); max-width: 570px; margin: 0 auto; }
+    .award { padding: 18px 20px; border: 1px solid var(--line); background: white; border-radius: 14px; color: #515154; font-size: .9rem; }
+    .award::before { content: "✦"; color: var(--blue); margin-right: 10px; }
+    .contact { text-align: center; padding: 120px 0; background: #1d1d1f!important; color: white; }
+    .contact .eyebrow, .contact p { color: #a1a1a6; }
+    .contact h2 { font-size: clamp(2.8rem, 7vw, 5.2rem); letter-spacing: -.07em; line-height: 1.02; margin: 15px 0 20px; }
+    .contact h2 .gradient { color: #fff; background: none; }
+    .contact p { max-width: 590px; margin: auto; font-size: 1.05rem; }
     .contact .actions { justify-content: center; }
-    footer { border-top: 1px solid var(--line); padding: 23px 0; color: #7787a1; font-size: .76rem; }
+    .contact .secondary { color: white; border-color: #777; }
+    footer { background: #f5f5f7; border-top: 1px solid var(--line); padding: 24px 0; color: #86868b; font-size: .76rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 15px; }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.visible { opacity: 1; transform: none; }
     @media (max-width: 800px) {
-      .hero { grid-template-columns: 1fr; padding-top: 75px; gap: 20px; }
-      .visual { min-height: 310px; }
+      .hero { min-height: auto; padding-top: 80px; }
+      .visual { min-height: 290px; }
       .about-grid, .skills-grid { grid-template-columns: 1fr 1fr; }
       .role { grid-template-columns: 1fr; gap: 10px; }
-      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 22px; background: #0b1222; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks { display: none; position: absolute; top: 54px; left: 0; right: 0; padding: 18px 24px 22px; background: rgba(250,250,252,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
       .navlinks.open { display: flex; }
       .menu { display: block; }
     }
     @media (max-width: 560px) {
       .wrap { width: min(100% - 30px, var(--max)); }
-      section { padding: 66px 0; }
-      .hero { min-height: auto; padding: 68px 0 65px; }
+      section { padding: 72px 0; }
+      .hero { padding: 75px 0 60px; }
       .about-grid, .skills-grid, .project-grid, .edu-grid, .award-list { grid-template-columns: 1fr; }
-      .section-head { display: block; }
-      .section-note { margin-top: 14px; }
-      .card, .role { padding: 21px; }
+      .section-head { margin-bottom: 32px; }
+      .card, .role { padding: 22px; }
       footer .wrap { flex-direction: column; }
-      .hero-meta { gap: 10px 16px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto!important; transition: none!important; } .reveal { opacity: 1; transform: none; } }
+
+    /* Monochrome Indian-inspired refinement */
+    :root {
+      --bg: #f5f5f3;
+      --panel: #ffffff;
+      --panel2: #ececea;
+      --text: #1d1d1b;
+      --muted: #70706d;
+      --line: rgba(25, 25, 23, .11);
+      --blue: #252523;
+      --cyan: #555550;
+      --violet: #777772;
+    }
+
+    body { background: var(--bg); }
+    .topbar { background: rgba(248,248,246,.88); }
+    .navlinks a:hover, .nav-cta { color: #171715 !important; }
+    .eyebrow { color: #777772; letter-spacing: .11em; text-transform: uppercase; }
+    .hero { position: relative; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(74vw, 760px);
+      height: min(74vw, 760px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%);
+      pointer-events: none;
+      opacity: .28;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 27px, rgba(45,45,41,.07) 27px 28px),
+        repeating-linear-gradient(90deg, transparent 0 27px, rgba(45,45,41,.07) 27px 28px);
+      mask-image: radial-gradient(ellipse, #000 0%, transparent 69%);
+    }
+    h1 .gradient { color: #242421; }
+    .btn { transition: transform .2s, background .2s, border-color .2s, color .2s; }
+    .primary {
+      color: #fff;
+      background: #242421;
+      border: 1px solid #242421;
+    }
+    .primary:hover { background: #444440; }
+    .secondary {
+      color: #242421;
+      border: 1px solid #a8a8a2;
+      background: rgba(255,255,255,.45);
+    }
+    .secondary:hover { background: #ececea; border-color: #555550; }
+    .visual {
+      position: relative;
+      isolation: isolate;
+      background:
+        repeating-linear-gradient(45deg, rgba(35,35,32,.025) 0 1px, transparent 1px 18px),
+        linear-gradient(145deg, #e9e9e5, #fafaf8 58%, #e3e3df);
+    }
+    .visual::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(45,45,41,.12);
+      border-radius: 48% 48% 18px 18px;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .2;
+      background:
+        radial-gradient(circle at center, transparent 0 5px, rgba(50,50,46,.28) 5.5px 6px, transparent 6.5px) 0 0 / 30px 30px;
+      mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+      z-index: -1;
+    }
+    .orb { background: radial-gradient(circle, rgba(50,50,46,.11), transparent 68%); }
+    .code-card { background: rgba(255,255,255,.9); }
+    .dots i, .dots i:first-child, .dots i:nth-child(2), .dots i:nth-child(3) { background: #b8b8b2; }
+    .code .key { color: #33332f; }
+    .code .value { color: #686862; }
+    .pulse { background: #777772; }
+    .stat { background: #f0f0ed; }
+    .tag { color: #444440; border-color: #deded9; background: #f4f4f1; }
+    .role-date, .project-type { color: #3f3f3a; }
+    .project { background: #f0f0ed; }
+    .award::before { color: #555550; }
+    .award { color: #51514c; }
+    .contact { position: relative; overflow: hidden; background: #20201e !important; }
+    .contact::before {
+      content: "";
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 48% 48% 12px 12px;
+      pointer-events: none;
+    }
+    .contact::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .08;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 31px, #fff 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, #fff 31px 32px);
+      mask-image: radial-gradient(ellipse at center, #000, transparent 75%);
+    }
+    .contact .wrap { position: relative; z-index: 1; }
+    .contact .primary { color: #20201e; background: #fff; border-color: #fff; }
+    .contact .primary:hover { background: #e7e7e3; }
+    .contact .secondary { color: #fff; border-color: #777772; background: transparent; }
+    .contact .secondary:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+    footer { background: #f0f0ed; }
+    p[style*="#8fa5c4"] { color: #777772 !important; }
+
+    @media (max-width: 800px) {
+      .navlinks { background: rgba(248,248,246,.98); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+
   </style>
 </head>
 <body>
   <div class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home">RG<span>.</span></a>
+      <a class="brand" href="#home">Rishabh Gupta</a>
       <button class="menu" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
       <div class="navlinks">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
@@ -147,9 +268,7 @@
           <a class="btn primary" href="#experience">Explore experience <span>↘</span></a>
           <a class="btn secondary" href="mailto:rishabhguptaaf7@gmail.com">Get in touch ↗</a>
         </div>
-        <div class="hero-meta">
-          <span>Analyst Tester at FNZ</span><span>Gurugram, India</span><span>5+ years experience</span>
-        </div>
+
       </div>
       <div class="visual" aria-label="Decorative code profile card">
         <div class="orb"></div>
@@ -173,7 +292,7 @@
 
     <section id="about">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">01 / Profile</div><h2>Quality with a<br>developer’s mindset.</h2></div>
+        <div class="section-head reveal"><div><div class="eyebrow">Profile</div><h2>Quality with a<br>developer’s mindset.</h2></div>
           <p class="section-note">A blend of testing leadership, technical understanding, and delivery-focused collaboration.</p></div>
         <div class="about-grid">
           <article class="card reveal"><p>Software quality professional with 5+ years of progressive experience leading testing activities across healthcare and fintech products. Experienced in test strategy, requirement analysis, test design, execution, defect management, reporting, and stakeholder communication. Comfortable working across API, database, system, regression, and end-to-end testing, with a foundation in Angular, JavaScript, Node.js, and database technologies.</p></article>
@@ -189,7 +308,7 @@
 
     <section id="skills">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">02 / Toolkit</div><h2>Skills & capabilities.</h2></div><p class="section-note">A practical toolkit spanning test engineering, delivery practices, and software development.</p></div>
+        <div class="section-head reveal"><div><div class="eyebrow">Toolkit</div><h2>Skills & capabilities.</h2></div><p class="section-note">A practical toolkit spanning test engineering, delivery practices, and software development.</p></div>
         <div class="skills-grid">
           <article class="card skill-card reveal"><h3>Testing & Quality</h3><p>Test planning, design, execution, validation, and defect lifecycle management.</p><div class="chips"><span class="tag">API Testing</span><span class="tag">E2E</span><span class="tag">Regression</span><span class="tag">UAT</span><span class="tag">Integration</span><span class="tag">Database</span><span class="tag">Functional</span></div></article>
           <article class="card skill-card reveal"><h3>Test Management</h3><p>Quality documentation, traceability, reporting, risk assessment, and collaboration.</p><div class="chips"><span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span><span class="tag">Zephyr</span><span class="tag">HP ALM</span><span class="tag">IBM DOORS</span></div></article>
@@ -203,7 +322,7 @@
 
     <section id="experience">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">03 / Career</div><h2>Experience that ships quality.</h2></div><p class="section-note">Contributing to product reliability across financial technology and healthcare applications.</p></div>
+        <div class="section-head reveal"><div><div class="eyebrow">Career</div><h2>Experience that ships quality.</h2></div><p class="section-note">Contributing to product reliability across financial technology and healthcare applications.</p></div>
         <div class="timeline">
           <article class="card role reveal">
             <div><div class="role-date">FEB 2026 — PRESENT</div><div class="role-place">Gurugram, Delhi NCR</div></div>
@@ -224,17 +343,13 @@
             <div><div class="role-date">OCT 2021 — DEC 2021</div><div class="role-place">Jaipur, Rajasthan</div></div>
             <div><h3>Technos Instruments</h3><h4>Software Developer</h4><ul><li>Contributed to VB .NET and SQLite desktop application development, including coding, debugging, and testing.</li><li>Developed practical experience building a scientific impact application.</li></ul></div>
           </article>
-          <article class="card role reveal">
-            <div><div class="role-date">JUN 2018 — SEP 2018</div><div class="role-place">Bengaluru, Karnataka</div></div>
-            <div><h3>S4V Tech Integrated Solutions Pvt. Ltd.</h3><h4>Software Engineer Intern</h4><ul><li>Gained hands-on experience in Java and Android development, contributing to coding, debugging, and testing.</li><li>Worked on user interfaces and UI-to-backend integration.</li></ul></div>
-          </article>
         </div>
       </div>
     </section>
 
     <section id="projects">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">04 / Selected work</div><h2>Projects & domains.</h2></div><p class="section-note">Product experience spanning healthcare applications, financial technology, and full-stack development.</p></div>
+        <div class="section-head reveal"><div><div class="eyebrow">Selected work</div><h2>Projects & domains.</h2></div><p class="section-note">Product experience spanning healthcare applications, financial technology, and full-stack development.</p></div>
         <div class="project-grid">
           <article class="card project reveal"><div><div class="project-type">Healthcare · Mobile</div><h3>Real-time Ultrasound Imaging App</h3><p>Quality and verification work for a medical mobile application, including Android and iOS platform coverage, compatibility, stability, UAT, pre-production, API, and database testing.</p></div><div class="chips"><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">API</span><span class="tag">SQL</span><span class="tag">HP ALM</span></div></article>
           <article class="card project reveal"><div><div class="project-type">Healthcare · Web</div><h3>Medical Imaging Quality Analytics</h3><p>Testing of a data-driven web application focused on medical imaging quality, with functional, regression, and integration test coverage and Agile defect management.</p></div><div class="chips"><span class="tag">JIRA</span><span class="tag">Zephyr</span><span class="tag">Regression</span><span class="tag">Agile</span></div></article>
@@ -246,7 +361,7 @@
 
     <section id="education">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">05 / Background</div><h2>Education & recognition.</h2></div></div>
+        <div class="section-head reveal"><div><div class="eyebrow">Background</div><h2>Education & recognition.</h2></div></div>
         <div class="edu-grid">
           <article class="card edu-card reveal"><div class="eyebrow">2015 — 2019</div><h3>Bachelor of Technology</h3><p>Computer Science and Engineering<br>Rajasthan Technical University · Kota, Rajasthan</p></article>
           <article class="card edu-card reveal"><div class="eyebrow">DEC 2021 — MAR 2022</div><h3>Full Stack Engineering Program</h3><p>.NET and Angular Specialization<br>StackRoute, Sutherland Inc. · Bengaluru</p><p style="margin-top:10px">Training in full-stack application design, deployment, and service containerization.</p></article>
@@ -263,7 +378,7 @@
 
     <section id="contact" class="contact">
       <div class="wrap reveal">
-        <div class="eyebrow">06 / Contact</div>
+        <div class="eyebrow">Contact</div>
         <h2>Let’s make quality<br><span class="gradient">a standard.</span></h2>
         <p>For professional opportunities, collaboration, or a conversation about software quality and engineering.</p>
         <div class="actions">
