@@ -136,22 +136,34 @@
     .navlinks a:hover, .nav-cta { color: #171715 !important; }
     .eyebrow { color: #777772; letter-spacing: .11em; text-transform: uppercase; }
     .hero { position: relative; }
-    .hero::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: min(74vw, 760px);
-      height: min(74vw, 760px);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -46%);
-      pointer-events: none;
-      opacity: .28;
-      background:
-        repeating-linear-gradient(0deg, transparent 0 27px, rgba(45,45,41,.07) 27px 28px),
-        repeating-linear-gradient(90deg, transparent 0 27px, rgba(45,45,41,.07) 27px 28px);
-      mask-image: radial-gradient(ellipse, #000 0%, transparent 69%);
-    }
+    
+.hero {
+  min-height: 700px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 45px;
+  padding: 90px 0;
+  text-align: left;
+}
+
+.hero-content {
+  max-width: 620px;
+}
+
+.hero h1 {
+  font-size: clamp(3.6rem, 7vw, 6.5rem);
+}
+
+.hero-lead {
+  margin: 0;
+  max-width: 580px;
+}
+
+.hero .actions {
+  justify-content: flex-start;
+}
+
     h1 .gradient { color: #242421; }
     .btn { transition: transform .2s, background .2s, border-color .2s, color .2s; }
     .primary {
@@ -259,16 +271,33 @@
   </div>
 
   <main>
-    <header class="hero wrap" id="home">
-      <div>
-        <div class="eyebrow">Software Quality · Test Engineering · Full Stack</div>
-        <h1>Rishabh<br><span class="gradient">Gupta.</span></h1>
-        <p class="hero-lead">I build confidence in software through <strong>thoughtful test strategy, rigorous validation, and cross-functional collaboration</strong> — backed by hands-on experience in web and application development.</p>
-        <div class="actions">
-          <a class="btn primary" href="#experience">Explore experience <span>↘</span></a>
-          <a class="btn secondary" href="mailto:rishabhguptaaf7@gmail.com">Get in touch ↗</a>
-        </div>
+ 
+<header class="hero wrap" id="home">
 
+  <!-- Left: Introduction -->
+  <div class="hero-content">
+    <div class="eyebrow">
+      Software Quality · Test Engineering · Full Stack
+    </div>
+
+    <h1>Rishabh<br><span class="gradient">Gupta.</span></h1>
+
+    <p class="hero-lead">
+      I build confidence in software through
+      <strong>thoughtful test strategy, rigorous validation,
+      and cross-functional collaboration</strong> —
+      backed by hands-on experience in web and application development.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href="#experience">
+        Explore experience <span>↘</span>
+      </a>
+      <a class="btn secondary" href="mailto:rishabhguptaaf7@gmail.com">
+        Get in touch ↗
+      </a>
+    </div>
+        
       </div>
      
 <!-- Decorative Code Profile Card -->
@@ -327,13 +356,22 @@
 
 <style>
 /* Decorative Code Profile Card */
+
 .profile-visual {
   position: relative;
-  min-height: 390px;
+  width: 100%;
+  min-height: 430px;
   display: grid;
   place-items: center;
   isolation: isolate;
 }
+
+.profile-code-card {
+  width: min(100%, 390px);
+  transform: rotate(2deg);
+  animation: profile-float 5s ease-in-out infinite;
+}
+
 
 /* Background glow */
 .profile-orb {
