@@ -11,225 +11,457 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5f5f7; --panel: #ffffff; --panel2: #eeeeF1; --text: #1d1d1f;
-      --muted: #6e6e73; --line: rgba(0,0,0,.09); --blue: #0071e3;
-      --cyan: #0071e3; --violet: #6e6e73; --max: 1120px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-    body { margin: 0; color: var(--text); background: var(--bg); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
-    .mono, .eyebrow, .tag, .nav-label { font-family: Inter, sans-serif; }
-    .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(180%) blur(18px); background: rgba(250,250,252,.82); border-bottom: 1px solid rgba(0,0,0,.07); }
-    .nav { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-weight: 700; letter-spacing: -.035em; font-size: .95rem; }
-    .navlinks { display: flex; gap: 25px; align-items: center; color: #424245; font-size: .78rem; }
-    .navlinks a:hover { color: var(--blue); }
-    .nav-cta { color: var(--blue)!important; }
-    .menu { display: none; border: 1px solid var(--line); color: var(--text); background: white; padding: 7px 12px; border-radius: 20px; }
-    .hero { min-height: 700px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 100px 0 85px; }
-    .eyebrow { color: #6e6e73; font-size: .78rem; letter-spacing: .02em; }
-    h1 { font-size: clamp(3.6rem, 9vw, 7.5rem); line-height: .98; letter-spacing: -.075em; margin: 22px 0 20px; font-weight: 700; }
-    h1 .gradient { color: #1d1d1f; background: none; }
-    .hero-lead { color: #6e6e73; font-size: clamp(1.08rem, 2vw, 1.35rem); max-width: 760px; margin: 0 auto; }
-    .hero-lead strong { color: #1d1d1f; font-weight: 600; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 19px; border-radius: 999px; font-weight: 500; font-size: .9rem; transition: transform .2s, background .2s; }
-    .btn:hover { transform: translateY(-2px); }
-    .primary { color: white; background: var(--blue); }
-    .primary:hover { background: #0077ed; }
-    .secondary { color: var(--blue); border: 1px solid var(--blue); background: transparent; }
-    .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 25px; color: #6e6e73; font-size: .82rem; }
-    .visual { width: min(100%, 930px); min-height: 320px; margin-top: 65px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(145deg, #e5e5ea, #fafafd 58%, #dfe8f5); overflow: hidden; }
-    .orb { position: absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(0,113,227,.15), transparent 68%); }
-    .code-card { position: relative; width: min(90%, 470px); background: rgba(255,255,255,.84); border: 1px solid rgba(0,0,0,.08); border-radius: 18px; padding: 24px 28px; box-shadow: 0 24px 70px rgba(0,0,0,.10); text-align: left; }
-    .dots { display: flex; gap: 7px; margin-bottom: 18px; }
-    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #c6c6cb; }
-    .dots i:first-child { background: #ff6259; } .dots i:nth-child(2) { background: #ffbd2e; } .dots i:nth-child(3) { background: #28c840; }
-    .code { font: .82rem/1.9 ui-monospace, SFMono-Regular, Menlo, monospace; color: #515154; }
-    .code .key { color: #0066cc; } .code .value { color: #16805d; } .code .comment { color: #8b8b90; }
-    .status { display: flex; align-items: center; gap: 9px; margin-top: 18px; color: #6e6e73; font: .7rem ui-monospace, monospace; }
-    .pulse { width: 7px; height: 7px; border-radius: 50%; background: #28a879; }
-    section { padding: 100px 0; }
-    section:nth-of-type(even) { background: #fff; }
-    .section-head { text-align: center; margin: 0 auto 48px; max-width: 760px; }
-    .section-head h2 { font-size: clamp(2.3rem, 5vw, 4.1rem); letter-spacing: -.065em; line-height: 1.05; margin: 12px 0; font-weight: 700; }
-    .section-note { color: var(--muted); font-size: 1.05rem; max-width: 620px; margin: 14px auto 0; }
-    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
-    .card { background: var(--panel); border: 1px solid rgba(0,0,0,.055); border-radius: 20px; padding: 30px; box-shadow: 0 8px 30px rgba(0,0,0,.035); }
-    .card p { color: #6e6e73; margin: 0; }
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .stat { padding: 22px; border-radius: 16px; background: #f5f5f7; }
-    .stat b { display: block; font-size: 2rem; letter-spacing: -.06em; color: #1d1d1f; }
-    .stat span { color: #6e6e73; font-size: .8rem; }
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .skill-card h3 { margin: 0 0 13px; font-size: 1.05rem; }
-    .skill-card p { color: var(--muted); font-size: .9rem; margin: 0; }
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
-    .tag { font-size: .72rem; padding: 6px 10px; border-radius: 999px; color: #424245; border: 1px solid #e1e1e5; background: #f5f5f7; }
-    .timeline { display: grid; gap: 16px; max-width: 940px; margin: auto; }
-    .role { display: grid; grid-template-columns: 190px 1fr; gap: 28px; }
-    .role-date { color: var(--blue); font-size: .78rem; font-weight: 600; }
-    .role-place { color: var(--muted); font-size: .82rem; margin-top: 6px; }
-    .role h3 { margin: 0; font-size: 1.3rem; }
-    .role h4 { color: #515154; font-size: .92rem; margin: 4px 0 15px; font-weight: 600; }
-    .role ul { color: #6e6e73; padding-left: 19px; margin: 0; }
-    .role li { margin: 8px 0; }
-    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .project { min-height: 275px; display: flex; flex-direction: column; justify-content: space-between; background: #f5f5f7; border: 0; box-shadow: none; }
-    .project-type { color: var(--blue); font-size: .75rem; font-weight: 600; }
-    .project h3 { font-size: 1.5rem; margin: 12px 0; letter-spacing: -.04em; }
-    .project p { color: var(--muted); font-size: .95rem; }
-    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .edu-card h3 { margin: 8px 0 6px; font-size: 1.12rem; }
-    .edu-card p { color: var(--muted); margin: 0; font-size: .9rem; }
-    .award-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .award { padding: 18px 20px; border: 1px solid var(--line); background: white; border-radius: 14px; color: #515154; font-size: .9rem; }
-    .award::before { content: "✦"; color: var(--blue); margin-right: 10px; }
-    .contact { text-align: center; padding: 120px 0; background: #1d1d1f!important; color: white; }
-    .contact .eyebrow, .contact p { color: #a1a1a6; }
-    .contact h2 { font-size: clamp(2.8rem, 7vw, 5.2rem); letter-spacing: -.07em; line-height: 1.02; margin: 15px 0 20px; }
-    .contact h2 .gradient { color: #fff; background: none; }
-    .contact p { max-width: 590px; margin: auto; font-size: 1.05rem; }
-    .contact .actions { justify-content: center; }
-    .contact .secondary { color: white; border-color: #777; }
-    footer { background: #f5f5f7; border-top: 1px solid var(--line); padding: 24px 0; color: #86868b; font-size: .76rem; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 15px; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @media (max-width: 800px) {
-      .hero { min-height: auto; padding-top: 80px; }
-      .visual { min-height: 290px; }
-      .about-grid, .skills-grid { grid-template-columns: 1fr 1fr; }
-      .role { grid-template-columns: 1fr; gap: 10px; }
-      .navlinks { display: none; position: absolute; top: 54px; left: 0; right: 0; padding: 18px 24px 22px; background: rgba(250,250,252,.98); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
-      .navlinks.open { display: flex; }
-      .menu { display: block; }
-    }
-    @media (max-width: 560px) {
-      .wrap { width: min(100% - 30px, var(--max)); }
-      section { padding: 72px 0; }
-      .hero { padding: 75px 0 60px; }
-      .about-grid, .skills-grid, .project-grid, .edu-grid, .award-list { grid-template-columns: 1fr; }
-      .section-head { margin-bottom: 32px; }
-      .card, .role { padding: 22px; }
-      footer .wrap { flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto!important; transition: none!important; } .reveal { opacity: 1; transform: none; } }
-
-    /* Monochrome Indian-inspired refinement */
-    :root {
       --bg: #f5f5f3;
       --panel: #ffffff;
       --panel2: #ececea;
       --text: #1d1d1b;
       --muted: #70706d;
-      --line: rgba(25, 25, 23, .11);
+      --line: rgba(25,25,23,.11);
       --blue: #252523;
-      --cyan: #555550;
-      --violet: #777772;
+      --max: 1120px;
     }
 
-    body { background: var(--bg); }
-    .topbar { background: rgba(248,248,246,.88); }
-    .navlinks a:hover, .nav-cta { color: #171715 !important; }
-    .eyebrow { color: #777772; letter-spacing: .11em; text-transform: uppercase; }
-    .hero { position: relative; }
-    
-.hero {
-  min-height: 700px;
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  align-items: center;
-  gap: 45px;
-  padding: 90px 0;
-  text-align: left;
-}
+    * { box-sizing: border-box; }
 
-.hero-content {
-  max-width: 620px;
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
 
-.hero h1 {
-  font-size: clamp(3.6rem, 7vw, 6.5rem);
-}
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
 
-.hero-lead {
-  margin: 0;
-  max-width: 580px;
-}
+    a { color: inherit; text-decoration: none; }
 
-.hero .actions {
-  justify-content: flex-start;
-}
+    .wrap {
+      width: min(var(--max), calc(100% - 48px));
+      margin: auto;
+    }
 
-    h1 .gradient { color: #242421; }
-    .btn { transition: transform .2s, background .2s, border-color .2s, color .2s; }
+    .mono,
+    .eyebrow,
+    .tag,
+    .nav-label { font-family: Inter, sans-serif; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      background: rgba(248,248,246,.88);
+      border-bottom: 1px solid var(--line);
+      transition: background .3s ease, box-shadow .3s ease;
+    }
+
+    .nav {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: -.035em;
+      font-size: .95rem;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      color: #424245;
+      font-size: .78rem;
+    }
+
+    .navlinks a,
+    .navlinks a:hover,
+    .nav-cta {
+      transition: color .25s ease;
+    }
+
+    .navlinks a:hover,
+    .nav-cta { color: #171715 !important; }
+
+    .menu {
+      display: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: #fff;
+      padding: 7px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 720px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(25px, 5vw, 65px);
+      padding: 90px 0;
+      text-align: left;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 620px;
+      animation: hero-enter 1s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .eyebrow {
+      color: #777772;
+      font-size: .78rem;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+      margin: 22px 0 20px;
+      font-weight: 700;
+    }
+
+    h1 .gradient { color: #242421; background: none; }
+
+    .hero-lead {
+      max-width: 580px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      line-height: 1.8;
+    }
+
+    .hero-lead strong { color: var(--text); font-weight: 600; }
+
+    .hero .actions { justify-content: flex-start; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 19px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: .9rem;
+      cursor: pointer;
+      transition:
+        transform .35s cubic-bezier(.2,.7,.2,1),
+        background .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease,
+        color .3s ease;
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
     .primary {
       color: #fff;
       background: #242421;
       border: 1px solid #242421;
     }
-    .primary:hover { background: #444440; }
+
+    .primary:hover {
+      background: #444440;
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+    }
+
     .secondary {
       color: #242421;
       border: 1px solid #a8a8a2;
       background: rgba(255,255,255,.45);
     }
-    .secondary:hover { background: #ececea; border-color: #555550; }
-    .visual {
+
+    .secondary:hover {
+      background: #ececea;
+      border-color: #555550;
+    }
+
+    .profile-visual {
       position: relative;
+      width: 100%;
+      min-width: 0;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
       isolation: isolate;
-      background:
-        repeating-linear-gradient(45deg, rgba(35,35,32,.025) 0 1px, transparent 1px 18px),
-        linear-gradient(145deg, #e9e9e5, #fafaf8 58%, #e3e3df);
+      animation: hero-enter 1.2s .15s cubic-bezier(.2,.7,.2,1) both;
     }
-    .visual::before {
-      content: "";
-      position: absolute;
-      inset: 22px;
-      border: 1px solid rgba(45,45,41,.12);
-      border-radius: 48% 48% 18px 18px;
-      pointer-events: none;
-      z-index: -1;
+
+    .profile-code-card {
+      position: relative;
+      width: min(100%,390px);
+      max-width: 100%;
+      padding: 23px;
+      border-radius: 16px;
+      background: rgba(16,24,42,.88);
+      border: 1px solid rgba(136,171,225,.25);
+      box-shadow:
+        0 28px 90px rgba(0,0,0,.30),
+        inset 0 1px 0 rgba(255,255,255,.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transform: rotate(2deg);
+      animation: profile-float 6s ease-in-out infinite;
+      transition: border-color .3s ease, box-shadow .3s ease;
+      will-change: transform;
     }
-    .visual::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: .2;
-      background:
-        radial-gradient(circle at center, transparent 0 5px, rgba(50,50,46,.28) 5.5px 6px, transparent 6.5px) 0 0 / 30px 30px;
-      mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-      z-index: -1;
+
+    .profile-code-card:hover {
+      border-color: rgba(180,180,170,.6);
+      box-shadow: 0 35px 100px rgba(0,0,0,.18);
     }
-    .orb { background: radial-gradient(circle, rgba(50,50,46,.11), transparent 68%); }
-    .code-card { background: rgba(255,255,255,.9); }
-    .dots i, .dots i:first-child, .dots i:nth-child(2), .dots i:nth-child(3) { background: #b8b8b2; }
-    .code .key { color: #33332f; }
-    .code .value { color: #686862; }
-    .pulse { background: #777772; }
-    .stat { background: #f0f0ed; }
-    .tag { color: #444440; border-color: #deded9; background: #f4f4f1; }
-    .role-date, .project-type { color: #3f3f3a; }
-    .project { background: #f0f0ed; }
-    .award::before { color: #555550; }
-    .award { color: #51514c; }
-    .contact { position: relative; overflow: hidden; background: #20201e !important; }
-    /* .contact::before {
-      content: "";
-      position: absolute;
-      width: 560px;
-      height: 560px;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 48% 48% 12px 12px;
-      pointer-events: none;
-    } */
+
+    .profile-window-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 25px;
+    }
+
+    .profile-window-bar > span {
+      width: 9px;
+      height: 9px;
+      flex-shrink: 0;
+      border-radius: 50%;
+    }
+
+    .profile-window-bar > span:nth-child(1) { background: #ff7f8a; }
+    .profile-window-bar > span:nth-child(2) { background: #f3c66b; }
+    .profile-window-bar > span:nth-child(3) { background: #64d9b5; }
+
+    .profile-window-bar small {
+      margin-left: auto;
+      color: #8291a8;
+      font: 11px ui-monospace, monospace;
+    }
+
+    .profile-code {
+      color: #a9bad4;
+      font: 13px/2 ui-monospace, monospace;
+      white-space: nowrap;
+    }
+
+    .profile-comment { color: #71829e; }
+    .profile-key { color: #9bbcff; }
+    .profile-value { color: #78dcca; }
+    .profile-indent { padding-left: 22px; }
+    .profile-indent-2 { padding-left: 42px; }
+
+    .profile-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 23px;
+      color: #c2d0e5;
+      font: 10px ui-monospace, monospace;
+      letter-spacing: .04em;
+    }
+
+    .profile-pulse {
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #78dcca;
+      box-shadow: 0 0 0 5px rgba(86,224,208,.12);
+      animation: profile-pulse 2s ease-in-out infinite;
+    }
+
+    section { padding: 100px 0; }
+    section:nth-of-type(even) { background: #fff; }
+
+    .section-head {
+      text-align: center;
+      margin: 0 auto 48px;
+      max-width: 760px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.3rem,5vw,4.1rem);
+      letter-spacing: -.065em;
+      line-height: 1.05;
+      margin: 12px 0;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 14px auto 0;
+      line-height: 1.8;
+    }
+
+    .about-grid,
+    .edu-grid,
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .about-grid { grid-template-columns: 1.15fr .85fr; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(0,0,0,.055);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.035);
+      transition:
+        transform .4s cubic-bezier(.2,.7,.2,1),
+        box-shadow .4s ease,
+        border-color .4s ease;
+    }
+
+    .card p { color: var(--muted); margin: 0; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 22px;
+      border-radius: 16px;
+      background: #f0f0ed;
+      transition: transform .3s ease, background .3s ease;
+    }
+
+    .stat:hover { transform: translateY(-4px); background: #e9e9e5; }
+
+    .stat b {
+      display: block;
+      font-size: 2rem;
+      letter-spacing: -.06em;
+      color: var(--text);
+    }
+
+    .stat span { color: var(--muted); font-size: .8rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .skill-card h3 { margin: 0 0 13px; font-size: 1.05rem; }
+    .skill-card p { color: var(--muted); font-size: .9rem; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      font-size: .72rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #444440;
+      border: 1px solid #deded9;
+      background: #f4f4f1;
+    }
+
+    .skill-card:hover,
+    .edu-card:hover,
+    .project:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 45px rgba(0,0,0,.075);
+      border-color: rgba(40,40,35,.13);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+      max-width: 940px;
+      margin: auto;
+    }
+
+    .role {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 28px;
+    }
+
+    .role-date,
+    .project-type { color: #3f3f3a; }
+
+    .role-date { font-size: .78rem; font-weight: 600; }
+    .role-place { color: var(--muted); font-size: .82rem; margin-top: 6px; }
+    .role h3 { margin: 0; font-size: 1.3rem; }
+    .role h4 { color: #515154; font-size: .92rem; margin: 4px 0 15px; font-weight: 600; }
+    .role ul { color: var(--muted); padding-left: 19px; margin: 0; }
+    .role li { margin: 8px 0; }
+
+    .project {
+      min-height: 275px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f0f0ed;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .project-type { font-size: .75rem; font-weight: 600; }
+    .project h3 { font-size: 1.5rem; margin: 12px 0; letter-spacing: -.04em; }
+    .project p { color: var(--muted); font-size: .95rem; }
+
+    .edu-card h3 { margin: 8px 0 6px; font-size: 1.12rem; }
+    .edu-card p { color: var(--muted); margin: 0; font-size: .9rem; }
+
+    .award-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .award {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      color: #51514c;
+      font-size: .9rem;
+    }
+
+    .award::before { content: "✦"; color: #555550; margin-right: 10px; }
+
+    .contact {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 120px 0;
+      background: #20201e !important;
+      color: #fff;
+    }
+
     .contact::after {
       content: "";
       position: absolute;
@@ -237,814 +469,295 @@
       opacity: .08;
       pointer-events: none;
       background:
-        repeating-linear-gradient(0deg, transparent 0 31px, #fff 31px 32px),
-        repeating-linear-gradient(90deg, transparent 0 31px, #fff 31px 32px);
-      mask-image: radial-gradient(ellipse at center, #000, transparent 75%);
+        repeating-linear-gradient(0deg,transparent 0 31px,#fff 31px 32px),
+        repeating-linear-gradient(90deg,transparent 0 31px,#fff 31px 32px);
+      mask-image: radial-gradient(ellipse at center,#000,transparent 75%);
     }
+
     .contact .wrap { position: relative; z-index: 1; }
-    .contact .primary { color: #20201e; background: #fff; border-color: #fff; }
+    .contact .eyebrow,
+    .contact p { color: #a1a1a6; }
+
+    .contact h2 {
+      font-size: clamp(2.8rem,7vw,5.2rem);
+      letter-spacing: -.07em;
+      line-height: 1.02;
+      margin: 15px 0 20px;
+    }
+
+    .contact h2 .gradient { color: #fff; background: none; }
+
+    .contact p {
+      max-width: 590px;
+      margin: auto;
+      font-size: 1.05rem;
+    }
+
+    .contact .actions { justify-content: center; }
+
+    .contact .primary {
+      color: #20201e;
+      background: #fff;
+      border-color: #fff;
+    }
+
     .contact .primary:hover { background: #e7e7e3; }
-    .contact .secondary { color: #fff; border-color: #777772; background: transparent; }
-    .contact .secondary:hover { background: rgba(255,255,255,.1); border-color: #fff; }
-    footer { background: #f0f0ed; }
-    p[style*="#8fa5c4"] { color: #777772 !important; }
 
-    @media (max-width: 800px) {
-      .navlinks { background: rgba(248,248,246,.98); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .btn { transition: none; }
+    .contact .secondary {
+      color: #fff;
+      border-color: #777772;
+      background: transparent;
     }
 
-footer .mono {
-    font-weight: 700;
-    text-align: center;
-    white-space: nowrap;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Desktop hero layout */
-.hero {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(25px, 5vw, 65px);
-  min-height: 720px;
-  padding: 90px 0;
-  text-align: left;
-}
-
-.hero-content {
-  width: 100%;
-  max-width: 620px;
-  animation: hero-enter 1s cubic-bezier(.2,.7,.2,1) both;
-}
-
-.hero h1 {
-  font-size: clamp(3.5rem, 7vw, 6.5rem);
-  line-height: .98;
-}
-
-.hero-lead {
-  max-width: 580px;
-  margin: 0;
-  line-height: 1.8;
-}
-
-.hero .actions {
-  justify-content: flex-start;
-}
-
-/* Hero visual */
-.profile-visual {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  min-height: 430px;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  animation: hero-enter 1.2s .15s cubic-bezier(.2,.7,.2,1) both;
-}
-
-.profile-orb {
-  background: radial-gradient(
-    circle,
-    rgba(70,70,65,.13),
-    rgba(70,70,65,.04) 45%,
-    transparent 70%
-  );
-  animation: orb-breathe 7s ease-in-out infinite;
-}
-
-.profile-code-card {
-  width: min(100%, 390px);
-  max-width: 100%;
-  animation: profile-float 6s ease-in-out infinite;
-  will-change: transform;
-}
-
-.profile-code-card:hover {
-  border-color: rgba(180,180,170,.6);
-  box-shadow: 0 35px 100px rgba(0,0,0,.18);
-}
-
-.profile-window-bar > span {
-  flex-shrink: 0;
-}
-
-/* Refined button interactions */
-.btn {
-  transition:
-    transform .35s cubic-bezier(.2,.7,.2,1),
-    background .3s ease,
-    box-shadow .3s ease,
-    border-color .3s ease;
-  cursor: pointer;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-}
-
-.primary:hover {
-  box-shadow: 0 8px 24px rgba(0,0,0,.15);
-}
-
-/* Premium card interactions */
-.card {
-  transition:
-    transform .4s cubic-bezier(.2,.7,.2,1),
-    box-shadow .4s ease,
-    border-color .4s ease;
-}
-
-.skill-card:hover,
-.edu-card:hover,
-.project:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 18px 45px rgba(0,0,0,.075);
-  border-color: rgba(40,40,35,.13);
-}
-
-.stat {
-  transition: transform .3s ease, background .3s ease;
-}
-
-.stat:hover {
-  transform: translateY(-4px);
-  background: #e9e9e5;
-}
-
-/* Smooth scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  filter: blur(5px);
-  transition:
-    opacity .8s cubic-bezier(.2,.7,.2,1),
-    transform .8s cubic-bezier(.2,.7,.2,1),
-    filter .8s ease;
-  will-change: opacity, transform;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-}
-
-/* Navigation */
-.topbar {
-  transition: background .3s ease, box-shadow .3s ease;
-}
-
-.navlinks a {
-  transition: color .25s ease;
-}
-
-/* Section heading */
-.section-head h2 {
-  text-wrap: balance;
-}
-
-.section-note {
-  line-height: 1.8;
-}
-
-/* .visual,
-.profile-visual {
-  background-image:
-    radial-gradient(
-      circle at center,
-      transparent 0 5px,
-      rgba(50,50,46,.07) 5.5px 6px,
-      transparent 6.5px
-    ); */
-  background-size: 32px 32px;
-}
-
-/* Animations */
-@keyframes hero-enter {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-    filter: blur(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes profile-float {
-  0%, 100% {
-    transform: translateY(0) rotate(2deg);
-  }
-  50% {
-    transform: translateY(-13px) rotate(0deg);
-  }
-}
-
-@keyframes orb-breathe {
-  0%, 100% {
-    transform: scale(1);
-    opacity: .7;
-  }
-  50% {
-    transform: scale(1.13);
-    opacity: 1;
-  }
-}
-
-
-@media (max-width: 1000px) {
-  .wrap {
-    width: min(100% - 40px, var(--max));
-  }
-
-  .hero {
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    min-height: 620px;
-  }
-
-  .hero h1 {
-    font-size: clamp(3.5rem, 7vw, 5.2rem);
-  }
-
-  .profile-visual {
-    min-height: 380px;
-  }
-
-  .profile-code-card {
-    width: min(100%, 360px);
-    padding: 21px;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-
-@media (max-width: 800px) {
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    gap: 20px;
-    padding: 90px 0 65px;
-    text-align: center;
-  }
-
-  .hero-content {
-    max-width: 650px;
-    margin: auto;
-  }
-
-  .hero h1 {
-    font-size: clamp(3.8rem, 11vw, 5.8rem);
-  }
-
-  .hero-lead {
-    margin: auto;
-    font-size: 1.05rem;
-  }
-
-  .hero .actions {
-    justify-content: center;
-  }
-
-  .profile-visual {
-    min-height: 360px;
-    margin-top: 10px;
-  }
-
-  .profile-code-card {
-    width: min(90%, 370px);
-  }
-
-  .role {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .navlinks {
-    display: none;
-    position: absolute;
-    top: 54px;
-    left: 0;
-    right: 0;
-    padding: 25px 30px;
-    background: rgba(248,248,246,.98);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 15px 30px rgba(0,0,0,.05);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .navlinks.open {
-    display: flex;
-    animation: menu-enter .3s ease both;
-  }
-
-  .menu {
-    display: block;
-    cursor: pointer;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .contact {
-    padding: 95px 0;
-  }
-}
-
-@keyframes menu-enter {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-@media (max-width: 560px) {
-  .wrap {
-    width: calc(100% - 32px);
-  }
-
-  section {
-    padding: 75px 0;
-  }
-
-  .hero {
-    padding: 75px 0 45px;
-    gap: 10px;
-  }
-
-  .hero h1 {
-    font-size: clamp(3.4rem, 14vw, 4.8rem);
-    margin: 18px 0;
-  }
-
-  .eyebrow {
-    font-size: .68rem;
-    line-height: 1.7;
-  }
-
-  .hero-lead {
-    font-size: .98rem;
-  }
-
-  .actions {
-    gap: 10px;
-  }
-
-  .btn {
-    padding: 11px 16px;
-    font-size: .82rem;
-  }
-
-  .profile-visual {
-    min-height: 310px;
-    padding: 12px 0;
-  }
-
-  .profile-code-card {
-    width: min(100%, 340px);
-    padding: 19px;
-  }
-
-  .profile-code {
-    font-size: clamp(10px, 2.8vw, 12px);
-    line-height: 1.9;
-  }
-
-  .profile-window-bar {
-    margin-bottom: 18px;
-  }
-
-  .profile-status {
-    font-size: 8px;
-    margin-top: 17px;
-  }
-
-  .about-grid,
-  .skills-grid,
-  .project-grid,
-  .edu-grid,
-  .award-list {
-    grid-template-columns: 1fr;
-  }
-
-  .stat-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .card {
-    padding: 23px;
-  }
-
-  .section-head {
-    margin-bottom: 32px;
-  }
-
-  .section-head h2 {
-    font-size: clamp(2.2rem, 10vw, 3.3rem);
-  }
-
-  .role {
-    padding: 22px;
-  }
-
-  .contact h2 {
-    font-size: clamp(2.8rem, 12vw, 4rem);
-  }
-
-  footer .wrap {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-
-@media (max-width: 360px) {
-  .hero h1 {
-    font-size: 3.1rem;
-  }
-
-  .profile-code-card {
-    padding: 15px;
-  }
-
-  .profile-code {
-    font-size: 9px;
-  }
-
-  .profile-indent {
-    padding-left: 15px;
-  }
-
-  .profile-indent-2 {
-    padding-left: 28px;
-  }
-
-  .btn {
-    padding: 10px 12px;
-    font-size: .76rem;
-  }
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-
+    .contact .secondary:hover {
+      background: rgba(255,255,255,.1);
+      border-color: #fff;
+    }
+
+    footer {
+      background: #f0f0ed;
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: #86868b;
+      font-size: .76rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    footer .mono {
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      filter: blur(5px);
+      transition:
+        opacity .8s cubic-bezier(.2,.7,.2,1),
+        transform .8s cubic-bezier(.2,.7,.2,1),
+        filter .8s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    @keyframes hero-enter {
+      from { opacity: 0; transform: translateY(25px); filter: blur(8px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    @keyframes profile-float {
+      0%,100% { transform: translateY(0) rotate(2deg); }
+      50% { transform: translateY(-12px) rotate(0deg); }
+    }
+
+    @keyframes profile-pulse {
+      0%,100% { box-shadow: 0 0 0 4px rgba(86,224,208,.10); }
+      50% { box-shadow: 0 0 0 7px rgba(86,224,208,.03); }
+    }
+
+    @keyframes menu-enter {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width:1000px) {
+      .wrap { width: min(100% - 40px,var(--max)); }
+      .hero { grid-template-columns: 1fr 1fr; gap: 25px; min-height: 620px; }
+      .hero h1 { font-size: clamp(3.5rem,7vw,5.2rem); }
+      .profile-visual { min-height: 380px; }
+      .profile-code-card { width: min(100%,360px); padding: 21px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width:800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 20px;
+        padding: 90px 0 65px;
+        text-align: center;
+      }
+
+      .hero-content { max-width: 650px; margin: auto; }
+      .hero h1 { font-size: clamp(3.8rem,11vw,5.8rem); }
+      .hero-lead { margin: auto; font-size: 1.05rem; }
+      .hero .actions { justify-content: center; }
+      .profile-visual { min-height: 360px; margin-top: 10px; }
+      .profile-code-card { width: min(90%,370px); }
+
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 54px;
+        left: 0;
+        right: 0;
+        padding: 25px 30px;
+        background: rgba(248,248,246,.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 15px 30px rgba(0,0,0,.05);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .navlinks.open {
+        display: flex;
+        animation: menu-enter .3s ease both;
+      }
+
+      .menu { display: block; }
+      .role { grid-template-columns: 1fr; gap: 12px; }
+      .contact { padding: 95px 0; }
+    }
+
+    @media (max-width:560px) {
+      .wrap { width: calc(100% - 32px); }
+      section { padding: 75px 0; }
+      .hero { padding: 75px 0 45px; gap: 10px; }
+      .hero h1 { font-size: clamp(3.4rem,14vw,4.8rem); margin: 18px 0; }
+      .eyebrow { font-size: .68rem; line-height: 1.7; }
+      .hero-lead { font-size: .98rem; }
+      .actions { gap: 10px; }
+      .btn { padding: 11px 16px; font-size: .82rem; }
+
+      .profile-visual { min-height: 310px; padding: 12px 0; }
+      .profile-code-card { width: min(100%,340px); padding: 19px; }
+      .profile-code { font-size: clamp(10px,2.8vw,12px); line-height: 1.9; }
+      .profile-window-bar { margin-bottom: 18px; }
+      .profile-status { font-size: 8px; margin-top: 17px; }
+
+      .about-grid,
+      .skills-grid,
+      .project-grid,
+      .edu-grid,
+      .award-list { grid-template-columns: 1fr; }
+
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .card { padding: 23px; }
+      .section-head { margin-bottom: 32px; }
+      .section-head h2 { font-size: clamp(2.2rem,10vw,3.3rem); }
+      .role { padding: 22px; }
+      .contact h2 { font-size: clamp(2.8rem,12vw,4rem); }
+      footer .wrap { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width:360px) {
+      .hero h1 { font-size: 3.1rem; }
+      .profile-code-card { padding: 15px; }
+      .profile-code { font-size: 9px; }
+      .profile-indent { padding-left: 15px; }
+      .profile-indent-2 { padding-left: 28px; }
+      .btn { padding: 10px 12px; font-size: .76rem; }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal { opacity: 1; transform: none; filter: none; }
+      .profile-code-card,
+      .profile-pulse { animation: none; }
+    }
   </style>
 </head>
 <body>
   <div class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#home">Rishabh Gupta</a>
-      <button class="menu" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <button class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
       <div class="navlinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
-        <a href="#projects">Projects</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a class="nav-cta" href="#contact">Contact</a>
       </div>
     </nav>
   </div>
 
   <main>
- 
-<header class="hero wrap" id="home">
+    <header class="hero wrap" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Software Quality Expert</div>
 
-  <!-- Left: Introduction -->
-  <div class="hero-content">
-    <div class="eyebrow">
-      Software Quality Expert
-    </div>
+        <h1>Rishabh<br><span class="gradient">Gupta...</span></h1>
 
-    <h1>Rishabh<br><span class="gradient">Gupta...</span></h1>
+        <p class="hero-lead">
+          I build confidence in software through
+          <strong>thoughtful test strategy, rigorous validation
+          and cross-functional collaboration</strong>
+          backed by hands-on experience in web and mobile application development.
+        </p>
 
-    <p class="hero-lead">
-      I build confidence in software through
-      <strong>thoughtful test strategy, rigorous validation
-      and cross-functional collaboration</strong>
-      backed by hands-on experience in web and mobile application development.
-    </p>
-
-    <div class="actions">
-      <a class="btn primary" href="#experience">
-        Explore experience <span>↘</span>
-      </a>
-      <a class="btn secondary" href="mailto:rishabhguptaaf7@gmail.com">
-        Get in touch ↗
-      </a>
-    </div>
-      </div>
-  
-<!-- Decorative Code Profile Card -->
-<div class="profile-visual">
-
-  <div class="profile-code-card">
-    <div class="profile-window-bar">
-      <span></span>
-      <span></span>
-      <span></span>
-      <small>quality.js</small>
-    </div>
-
-    <div class="profile-code">
-      <div class="profile-comment">// quality is built, not assumed</div>
-
-      <div>
-        <span class="profile-key">const</span>
-        engineer = {
+        <div class="actions">
+          <a class="btn primary" href="#experience">Explore experience <span>↘</span></a>
+          <a class="btn secondary" href="mailto:rishabhguptaaf7@gmail.com">Get in touch ↗</a>
+        </div>
       </div>
 
-      <div class="profile-indent">
-        focus:
-        <span class="profile-value">'Quality Engineering'</span>,
+      <div class="profile-visual">
+        <div class="profile-code-card">
+          <div class="profile-window-bar">
+            <span></span><span></span><span></span>
+            <small>quality.js</small>
+          </div>
+
+          <div class="profile-code">
+            <div class="profile-comment">// quality is built, not assumed</div>
+            <div><span class="profile-key">const</span> engineer = {</div>
+            <div class="profile-indent">focus: <span class="profile-value">'Quality Engineering'</span>,</div>
+            <div class="profile-indent">testing: [</div>
+            <div class="profile-indent-2"><span class="profile-value">'API'</span>, <span class="profile-value">'E2E'</span>,</div>
+            <div class="profile-indent-2"><span class="profile-value">'Regression'</span>, <span class="profile-value">'Database'</span></div>
+            <div class="profile-indent">],</div>
+            <div class="profile-indent">mindset: <span class="profile-value">'Continuous improvement'</span></div>
+            <div>};</div>
+          </div>
+
+          <div class="profile-status">
+            <span class="profile-pulse"></span>
+            READY TO BUILD BETTER SOFTWARE
+          </div>
+        </div>
       </div>
-
-      <div class="profile-indent">testing: [</div>
-
-      <div class="profile-indent-2">
-        <span class="profile-value">'API'</span>,
-        <span class="profile-value">'E2E'</span>,
-      </div>
-
-      <div class="profile-indent-2">
-        <span class="profile-value">'Regression'</span>,
-        <span class="profile-value">'Database'</span>
-      </div>
-
-      <div class="profile-indent">],</div>
-
-      <div class="profile-indent">
-        mindset:
-        <span class="profile-value">'Continuous improvement'</span>
-      </div>
-
-      <div>};</div>
-    </div>
-
-    <div class="profile-status">
-      <span class="profile-pulse"></span>
-      READY TO BUILD BETTER SOFTWARE
-    </div>
-  </div>
-</div>
-
-<style>
-/* Decorative Code Profile Card */
-
-.profile-visual {
-  position: relative;
-  width: 100%;
-  min-height: 430px;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-}
-
-.profile-code-card {
-  width: min(100%, 390px);
-  transform: rotate(2deg);
-  animation: profile-float 5s ease-in-out infinite;
-}
-
-
-/* Background glow */
-.profile-orb {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    rgba(86, 224, 208, .22),
-    rgba(98, 168, 255, .10) 45%,
-    transparent 70%
-  );
-  filter: blur(5px);
-  z-index: -1;
-}
-
-/* Floating editor window */
-.profile-code-card {
-  position: relative;
-  width: min(100%, 390px);
-  padding: 23px;
-  border-radius: 16px;
-
-  background: rgba(16, 24, 42, .88);
-  border: 1px solid rgba(136, 171, 225, .25);
-
-  box-shadow:
-    0 28px 90px rgba(0, 0, 0, .30),
-    inset 0 1px 0 rgba(255, 255, 255, .04);
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
-  transform: rotate(2deg);
-  animation: profile-float 5s ease-in-out infinite;
-  transition: border-color .3s ease, box-shadow .3s ease;
-}
-
-.profile-code-card:hover {
-  border-color: rgba(160, 180, 205, .45);
-  box-shadow: 0 32px 100px rgba(0, 0, 0, .4);
-}
-
-/* Window header */
-.profile-window-bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 25px;
-}
-
-.profile-window-bar > span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #64748b;
-}
-
-.profile-window-bar > span:nth-child(1) {
-  background: #ff7f8a;
-}
-
-.profile-window-bar > span:nth-child(2) {
-  background: #f3c66b;
-}
-
-.profile-window-bar > span:nth-child(3) {
-  background: #64d9b5;
-}
-
-.profile-window-bar small {
-  margin-left: auto;
-  color: #8291a8;
-  font: 11px "DM Mono", monospace;
-}
-
-/* Code typography */
-.profile-code {
-  color: #a9bad4;
-  font: 13px/2 "DM Mono", monospace;
-  white-space: nowrap;
-}
-
-.profile-comment {
-  color: #71829e;
-}
-
-.profile-key {
-  color: #9bbcff;
-}
-
-.profile-value {
-  color: #78dcca;
-}
-
-.profile-indent {
-  padding-left: 22px;
-}
-
-.profile-indent-2 {
-  padding-left: 42px;
-}
-
-/* Bottom status */
-.profile-status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 23px;
-
-  color: #c2d0e5;
-  font: 10px "DM Mono", monospace;
-  letter-spacing: .04em;
-}
-
-.profile-pulse {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #78dcca;
-  box-shadow: 0 0 0 5px rgba(86, 224, 208, .12);
-
-  animation: profile-pulse 2s ease-in-out infinite;
-}
-
-/* Animations */
-@keyframes profile-float {
-  0%, 100% {
-    transform: translateY(0) rotate(2deg);
-  }
-
-  50% {
-    transform: translateY(-12px) rotate(0deg);
-  }
-}
-
-@keyframes profile-pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 4px rgba(86, 224, 208, .10);
-  }
-
-  50% {
-    box-shadow: 0 0 0 7px rgba(86, 224, 208, .03);
-  }
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-  .profile-visual {
-    min-height: 320px;
-    padding: 15px;
-  }
-
-  .profile-code-card {
-    width: min(100%, 360px);
-    padding: 20px;
-  }
-
-  .profile-code {
-    font-size: 11px;
-  }
-
-  .profile-orb {
-    width: 250px;
-    height: 250px;
-  }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .profile-code-card,
-  .profile-pulse {
-    animation: none;
-  }
-}
-</style>
-
     </header>
 
     <section id="about">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">Profile</div><h2>Build with Logic Break with Purpose</h2></div>
-          <p class="section-note">A perfect blend of leadership, technical understanding and delivery focused collaboration.</p></div>
+        <div class="section-head reveal">
+          <div class="eyebrow">Profile</div>
+          <h2>Build with Logic Break with Purpose</h2>
+          <p class="section-note">A perfect blend of leadership, technical understanding and delivery focused collaboration.</p>
+        </div>
+
         <div class="about-grid">
-          <article class="card reveal"><p>5+ years of Progressive experience in leading testing activities as strategy, planning, execution, reporting and stakeholder communication to deliver on-time, high-quality products with continuous improvement initiatives.</p></article>
+          <article class="card reveal">
+            <p>5+ years of progressive experience in leading testing activities as strategy, planning, execution, reporting and stakeholder communication to deliver on-time, high-quality products with continuous improvement initiatives.</p>
+          </article>
+
           <div class="stat-grid reveal">
-            <div class="stat"><b>Experience</b><span>5+ Years of ddventure</span></div>
+            <div class="stat"><b>Experience</b><span>5+ Years of adventure</span></div>
             <div class="stat"><b>Healthcare</b><span>Domain hands-on experience</span></div>
             <div class="stat"><b>Fintech</b><span>Domain hands-on experience</span></div>
-            <div class="stat"><b>Leadership</b><span>Accountability & Ownership</span></div>
+            <div class="stat"><b>Leadership</b><span>Accountability &amp; Ownership</span></div>
           </div>
         </div>
       </div>
@@ -1052,35 +765,115 @@ body {
 
     <section id="skills">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">Toolkit</div><h2>Skills & Capabilities</h2></div><p class="section-note">A practical toolkit spanning testing, delivery practices and leadership.</p></div>
+        <div class="section-head reveal">
+          <div class="eyebrow">Toolkit</div>
+          <h2>Skills &amp; Capabilities</h2>
+          <p class="section-note">A practical toolkit spanning testing, delivery practices and leadership.</p>
+        </div>
+
         <div class="skills-grid">
-          <article class="card skill-card reveal"><h3>Testing & Quality</h3><p>Test planning, design, execution, validation, and defect lifecycle management.</p><div class="chips"><span class="tag">API Testing</span><span class="tag">E2E</span><span class="tag">Regression</span><span class="tag">UAT</span><span class="tag">Integration</span><span class="tag">Database</span><span class="tag">Functional</span></div></article>
-          <article class="card skill-card reveal"><h3>Test Management</h3><p>Quality documentation, traceability, reporting, risk assessment, and collaboration.</p><div class="chips"><span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span><span class="tag">Zephyr</span><span class="tag">HP ALM</span><span class="tag">IBM DOORS</span></div></article>
-          <article class="card skill-card reveal"><h3>Development</h3><p>Front-end and back-end foundations for understanding application architecture.</p><div class="chips"><span class="tag">Angular</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span></div></article>
-          <article class="card skill-card reveal"><h3>Data & API Tools</h3><p>Validating service behavior, data integrity, and application workflows.</p><div class="chips"><span class="tag">Postman</span><span class="tag">SQL</span><span class="tag">MongoDB</span><span class="tag">ArangoDB</span><span class="tag">MSSQL</span><span class="tag">MySQL</span></div></article>
-          <article class="card skill-card reveal"><h3>Automation & Platforms</h3><p>Exposure to automation approaches and multi-platform application testing.</p><div class="chips"><span class="tag">Selenium</span><span class="tag">Java</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Browser DevTools</span></div></article>
-          <article class="card skill-card reveal"><h3>Ways of Working</h3><p>Structured delivery in collaborative, iterative product environments.</p><div class="chips"><span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">Kanban</span><span class="tag">Sprint Planning</span><span class="tag">Root Cause Analysis</span><span class="tag">GenAI</span></div></article>
+          <article class="card skill-card reveal">
+            <h3>Testing &amp; Quality</h3>
+            <p>Test planning, design, execution, validation, and defect lifecycle management.</p>
+            <div class="chips">
+              <span class="tag">API Testing</span><span class="tag">E2E</span><span class="tag">Regression</span>
+              <span class="tag">UAT</span><span class="tag">Integration</span><span class="tag">Database</span><span class="tag">Functional</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Test Management</h3>
+            <p>Quality documentation, traceability, reporting, risk assessment, and collaboration.</p>
+            <div class="chips">
+              <span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span>
+              <span class="tag">Zephyr</span><span class="tag">HP ALM</span><span class="tag">IBM DOORS</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Development</h3>
+            <p>Front-end and back-end foundations for understanding application architecture.</p>
+            <div class="chips">
+              <span class="tag">Angular</span><span class="tag">JavaScript</span><span class="tag">HTML</span>
+              <span class="tag">CSS</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Data &amp; API Tools</h3>
+            <p>Validating service behavior, data integrity, and application workflows.</p>
+            <div class="chips">
+              <span class="tag">Postman</span><span class="tag">SQL</span><span class="tag">MongoDB</span>
+              <span class="tag">ArangoDB</span><span class="tag">MSSQL</span><span class="tag">MySQL</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Automation &amp; Platforms</h3>
+            <p>Exposure to automation approaches and multi-platform application testing.</p>
+            <div class="chips">
+              <span class="tag">Selenium</span><span class="tag">Java</span><span class="tag">Android</span>
+              <span class="tag">iOS</span><span class="tag">Browser DevTools</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal">
+            <h3>Ways of Working</h3>
+            <p>Structured delivery in collaborative, iterative product environments.</p>
+            <div class="chips">
+              <span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">Kanban</span>
+              <span class="tag">Sprint Planning</span><span class="tag">Root Cause Analysis</span><span class="tag">GenAI</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="experience">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">Adversity</div><h2>Career & Experience</h2></div><p class="section-note">Experience ships quality and product reliability.</p></div>
+        <div class="section-head reveal">
+          <div class="eyebrow">Adversity</div>
+          <h2>Career &amp; Experience</h2>
+          <p class="section-note">Experience ships quality and product reliability.</p>
+        </div>
+
         <div class="timeline">
           <article class="card role reveal">
-            <div><div class="role-date">FEB 2026 — PRESENT</div><div class="role-place">Gurugram, Delhi NCR</div></div>
-            <div><h3>FNZ</h3><h4>Analyst Tester · Wealth Management / Fintech</h4>
-              <ul><li>Lead requirement analysis, story creation, test design, test execution, and defect management for an enterprise wealth management web application.</li><li>Use JIRA, XRAY, and Confluence for test management, defect tracking, reporting, and quality documentation.</li><li>Execute system, end-to-end, regression, API, and database testing, supporting delivery confidence and quality.</li></ul>
+            <div>
+              <div class="role-date">FEB 2026 - PRESENT</div>
+              <div class="role-place">Gurugram, Delhi NCR</div>
+            </div>
+            <div>
+              <h3>FNZ</h3>
+              <h4>Analyst Tester · Wealth Management / Fintech</h4>
+              <ul>
+                <li>Lead requirement analysis, story creation, test design, test execution, and defect management for an enterprise wealth management web application.</li>
+                <li>Use JIRA, XRAY, and Confluence for test management, defect tracking, reporting, and quality documentation.</li>
+                <li>Execute system, end-to-end, regression, API, and database testing, supporting delivery confidence and quality.</li>
+              </ul>
             </div>
           </article>
+
           <article class="card role reveal">
-            <div><div class="role-date">APR 2022 — FEB 2026</div><div class="role-place">Bengaluru, Karnataka</div></div>
-            <div><h3>Sutherland</h3><h4>Software Engineer · Healthcare</h4>
-              <p style="color:#8fa5c4;font-size:.84rem;margin:0 0 12px">Medical mobile app for real-time ultrasound imaging · Verification Engineer</p>
-              <ul><li>Created test strategies and traceability matrices aligned with product requirements and quality standards.</li><li>Led QA for Android (v14–16) and iOS (v16–26), including compatibility, stability, UAT, and pre-production testing using HP ALM, IBM DOORS, JIRA, and Confluence.</li><li>Performed API testing with Postman and browser developer tools, plus SQL testing to validate data accuracy.</li><li>Collaborated with cross-functional teams to resolve platform-specific issues and improve test coverage visibility.</li></ul>
-              <p style="color:#8fa5c4;font-size:.84rem;margin:18px 0 10px">Data-driven web application for medical imaging quality · Quality Analyst</p>
-              <ul><li>Developed and executed functional, regression, and integration tests; managed test cases, results, and defects through JIRA and Zephyr.</li><li>Worked across QA, development, and product teams in Agile workflows, contributing reviews and feedback to improve quality.</li></ul>
+            <div>
+              <div class="role-date">APR 2022 - FEB 2026</div>
+              <div class="role-place">Bengaluru, Karnataka</div>
+            </div>
+            <div>
+              <h3>Sutherland</h3>
+              <h4>Software Engineer · Healthcare</h4>
+              <p style="color:#70706d;font-size:.84rem;margin:0 0 12px">Medical mobile app for real-time ultrasound imaging · Verification Engineer</p>
+              <ul>
+                <li>Created test strategies and traceability matrices aligned with product requirements and quality standards.</li>
+                <li>Led QA for Android (v14–16) and iOS (v18–26), including compatibility, stability, UAT, and pre-production testing using HP ALM, IBM DOORS, JIRA, and Confluence.</li>
+                <li>Performed API testing with Postman and browser developer tools, plus SQL testing to validate data accuracy.</li>
+                <li>Collaborated with cross-functional teams to resolve platform-specific issues and improve test coverage visibility.</li>
+              </ul>
+              <p style="color:#70706d;font-size:.84rem;margin:18px 0 10px">Data-driven web application for medical imaging quality · Quality Analyst</p>
+              <ul>
+                <li>Developed and executed functional, regression, and integration tests; managed test cases, results, and defects through JIRA and Zephyr.</li>
+                <li>Worked across QA, development, and product teams in Agile workflows, contributing reviews and feedback to improve quality.</li>
+              </ul>
             </div>
           </article>
         </div>
@@ -1089,23 +882,60 @@ body {
 
     <section id="projects">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">Hands On</div><h2>Projects & Domains</h2></div><p class="section-note">Product testing, full-stack development and leadership experience.</p></div>
+        <div class="section-head reveal">
+          <div class="eyebrow">Hands On</div>
+          <h2>Projects &amp; Domains</h2>
+          <p class="section-note">Product testing, full-stack development and leadership experience.</p>
+        </div>
+
         <div class="project-grid">
-          <article class="card project reveal"><div><div class="project-type">Healthcare · Mobile</div><h3>Real-time Ultrasound Imaging App</h3><p>Verification & Validation of a medical mobile application Android and iOS platform coverage, compatibility, stability and UAT testing.</p></div><div class="chips"><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">IBM DOORS</span><span class="tag">HP ALM</span></div></article>
-          <article class="card project reveal"><div><div class="project-type">Healthcare · Web</div><h3>Medical Imaging Quality Analytics</h3><p>Quality testing of a Data-driven web application focused on medical imaging quality, with functional,integration and regression test coverage and Agile defect management.</p></div><div class="chips"><span class="tag">JIRA</span><span class="tag">Zephyr</span><span class="tag">Regression</span><span class="tag">Agile</span></div></article>
-          <article class="card project reveal"><div><div class="project-type">Fintech · Web</div><h3>Wealth Management Platform</h3><p>Analyst testing for an enterprise wealth management application, covering story analysis, test design, system, end-to-end and pre-production validation, API and database testing.</p></div><div class="chips"><span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span><span class="tag">API</span></div></article>
-          <article class="card project reveal"><div><div class="project-type">Personal project · Full stack</div><h3>Online Book Shop</h3><p>E-commerce application concept with book search, cart, and purchase workflows. Includes inventory, user, and order management with SQL Server and API integration.</p></div><div class="chips"><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">C#</span><span class="tag">SQL</span><span class="tag">Azure</span><<span class="tag">Docker</span></div></article>
+          <article class="card project reveal">
+            <div><div class="project-type">Healthcare · Mobile</div><h3>Real-time Ultrasound Imaging App</h3><p>Verification and validation of a medical mobile application across Android and iOS platforms, covering compatibility, stability, and UAT testing.</p></div>
+            <div class="chips"><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">IBM DOORS</span><span class="tag">HP ALM</span></div>
+          </article>
+
+          <article class="card project reveal">
+            <div><div class="project-type">Healthcare · Web</div><h3>Medical Imaging Quality Analytics</h3><p>Quality testing of a data-driven web application focused on medical imaging quality, with functional, integration, and regression test coverage.</p></div>
+            <div class="chips"><span class="tag">JIRA</span><span class="tag">Zephyr</span><span class="tag">Regression</span><span class="tag">Agile</span></div>
+          </article>
+
+          <article class="card project reveal">
+            <div><div class="project-type">Fintech · Web</div><h3>Wealth Management Platform</h3><p>Analyst testing for an enterprise wealth management application, covering story analysis, test design, system, end-to-end, pre-production validation, API and database testing.</p></div>
+            <div class="chips"><span class="tag">JIRA</span><span class="tag">XRAY</span><span class="tag">Confluence</span><span class="tag">API</span></div>
+          </article>
+
+          <article class="card project reveal">
+            <div><div class="project-type">Personal project · Full stack</div><h3>Online Book Shop</h3><p>E-commerce application concept with book search, cart, and purchase workflows. Includes inventory, user, and order management with SQL Server and API integration.</p></div>
+            <div class="chips"><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">C#</span><span class="tag">SQL</span><span class="tag">Azure</span><span class="tag">Docker</span></div>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="education">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">Background</div><h2>Education & Recognition</h2></div><p class="section-note">Forged by challenges. Refined by precision. Engineered to last.</p></div>
-        <div class="edu-grid">
-          <article class="card edu-card reveal"><div class="eyebrow">2015 — 2019</div><h3>Bachelor of Technology</h3><p>Computer Science and Engineering<br>Rajasthan Technical University · Kota, Rajasthan</p><p style="margin-top:10px">Training in enginering, technology, computer science, problem-solving and critical thinking.</p></article>
-          <article class="card edu-card reveal"><div class="eyebrow">DEC 2021 — MAR 2022</div><h3>Full Stack Engineering Program</h3><p>.NET and Angular Specialization<br>StackRoute, Sutherland Inc. · Bengaluru</p><p style="margin-top:10px">Training in full-stack application design, deployment and service containerization.</p></article>
+        <div class="section-head reveal">
+          <div class="eyebrow">Background</div>
+          <h2>Education &amp; Recognition</h2>
+          <p class="section-note">Forged by challenges. Refined by precision. Engineered to last.</p>
         </div>
+
+        <div class="edu-grid">
+          <article class="card edu-card reveal">
+            <div class="eyebrow">2015 - 2019</div>
+            <h3>Bachelor of Technology</h3>
+            <p>Computer Science and Engineering<br>Rajasthan Technical University · Kota, Rajasthan</p>
+            <p style="margin-top:10px">Training in engineering, technology, computer science, problem-solving and critical thinking.</p>
+          </article>
+
+          <article class="card edu-card reveal">
+            <div class="eyebrow">DEC 2021 - MAR 2022</div>
+            <h3>Full Stack Engineering Program</h3>
+            <p>.NET and Angular Specialization<br>StackRoute, Sutherland Inc. · Bengaluru</p>
+            <p style="margin-top:10px">Training in full-stack application design, deployment and service containerization.</p>
+          </article>
+        </div>
+
         <div style="margin:30px 0 14px" class="eyebrow">Highlights</div>
         <div class="award-list">
           <div class="award reveal">Recognized for attention to detail while improving multiple requirements at early stage.</div>
@@ -1118,83 +948,71 @@ body {
 
     <section id="contact" class="contact">
       <div class="wrap reveal">
-       <h2>Let’s Normalise Quality</span></h2>
-         <div class="eyebrow">Contact</div>
+        <h2>Let’s Normalise Quality</h2>
+        <div class="eyebrow">Contact</div>
         <p>For professional opportunities, collaboration or a conversation about software quality and engineering.</p>
         <div class="actions">
           <a class="btn primary" href="mailto:rishabhguptaaf7@gmail.com">Email ↗</a>
           <a class="btn secondary" href="https://www.linkedin.com/in/coder-rishabh/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
       </div>
-         </div>
     </section>
   </main>
-  <footer><div class="wrap"><span>© <span id="year"></span> Rishabh Gupta</span><span class="mono">DESIGNED WITH INTENT · TESTED WITH CARE · RELEASE WITH CONFIDENCE</span></div></footer>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> Rishabh Gupta</span>
+      <span class="mono">DESIGNED WITH INTENT · TESTED WITH CARE · RELEASE WITH CONFIDENCE</span>
+    </div>
+  </footer>
+
   <script>
+    const menu = document.querySelector('.menu');
+    const nav = document.querySelector('.navlinks');
 
-/* =========================================
-   NAVIGATION & SCROLL ANIMATIONS
-========================================= */
+    if (menu && nav) {
+      menu.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        menu.setAttribute('aria-expanded', String(isOpen));
+      });
 
-const menu = document.querySelector('.menu');
-const nav = document.querySelector('.navlinks');
+      nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('open');
+          menu.setAttribute('aria-expanded', 'false');
+        });
+      });
 
-// Mobile navigation
-if (menu && nav) {
-  menu.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  // Close menu after selecting a section
-  nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menu.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // Close menu with Escape
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      nav.classList.remove('open');
-      menu.setAttribute('aria-expanded', 'false');
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          nav.classList.remove('open');
+          menu.setAttribute('aria-expanded', 'false');
+        }
+      });
     }
-  });
-}
 
-// Automatic copyright year
-const year = document.getElementById('year');
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
 
-if (year) {
-  year.textContent = new Date().getFullYear();
-}
+    const revealElements = document.querySelectorAll('.reveal');
 
-// Scroll reveal animations
-const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.12,
-    rootMargin: '0px 0px -35px 0px'
-  });
-
-  revealElements.forEach((element, index) => {
-    element.style.transitionDelay = `${(index % 4) * 80}ms`;
-    observer.observe(element);
-  });
-} else {
-  revealElements.forEach(element => {
-    element.classList.add('visible');
-  });
-}
-
+      revealElements.forEach((element, index) => {
+        element.style.transitionDelay = `${(index % 4) * 80}ms`;
+        observer.observe(element);
+      });
+    } else {
+      revealElements.forEach(element => element.classList.add('visible'));
+    }
   </script>
 </body>
 </html>
