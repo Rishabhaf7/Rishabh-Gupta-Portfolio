@@ -546,6 +546,7 @@
       .reveal { opacity: 1; transform: none; filter: none; }
       .profile-code-card, .profile-pulse { animation: none; }
     }
+    
     .brand {
     text-decoration: none;
     color: inherit;
@@ -553,38 +554,57 @@
     font-weight: 700;
 }
 
-.typing {
+  .hero-title {
+    font-size: 64px;
+    font-weight: 800;
+}
+
+.typing-line {
     display: inline-block;
     overflow: hidden;
     white-space: nowrap;
     width: 0;
-    border-right: 3px solid #00bcd4;
-
-    animation:
-        typing 2.5s steps(13, end) forwards,
-        blink 0.7s step-end infinite;
+    vertical-align: bottom;
+    border-right: 3px solid currentColor;
 }
 
-@keyframes typing {
-    from {
-        width: 0;
-    }
-    to {
-        width: 13ch;
-    }
+/* First line */
+.line-one {
+    animation:
+        typing-first 1.2s steps(7, end) forwards,
+        blink 0.7s step-end 3,
+        hide-cursor 0s 1.2s forwards;
+}
+
+/* Second line */
+.line-two {
+    animation:
+        typing-second 1.5s steps(8, end) 1.3s forwards,
+        blink 0.7s step-end 3 1.3s,
+        hide-cursor 0s 2.8s forwards;
+}
+
+@keyframes typing-first {
+    to { width: 7ch; }
+}
+
+@keyframes typing-second {
+    to { width: 8ch; }
 }
 
 @keyframes blink {
-    50% {
-        border-color: transparent;
-    }
+    50% { border-color: transparent; }
+}
+
+@keyframes hide-cursor {
+    to { border-right-color: transparent; }
 }
   </style>
 </head>
 <body>
   <div class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home"><span class="typing">Rishabh Gupta</span></a>
+      <a class="brand" href="#home">Rishabh Gupta</a>
       <button class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
       <div class="navlinks" id="primary-navigation">
         <a href="#about">About</a>
@@ -601,7 +621,11 @@
     <header class="hero wrap" id="home">
       <div class="hero-content">
         <div class="eyebrow">Software Quality Expert</div>
-        <h1>Rishabh<br><span class="gradient">Gupta...</span></h1>
+       <h1 class="hero-title">
+    <span class="typing-line line-one">Rishabh</span>
+    <br>
+    <span class="gradient typing-line line-two">Gupta...</span>
+</h1>
         <p class="hero-lead">
           I build confidence in software through
           <strong>thoughtful test strategy, rigorous validation
