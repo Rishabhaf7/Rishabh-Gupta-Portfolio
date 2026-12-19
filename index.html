@@ -114,14 +114,16 @@
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
     .tag { font-size: .72rem; padding: 6px 10px; border-radius: 999px; color: #444440; border: 1px solid #deded9; background: #f4f4f1; }
     .skill-card:hover, .edu-card:hover, .project:hover { transform: translateY(-7px); box-shadow: 0 18px 45px rgba(0,0,0,.075); border-color: rgba(40,40,35,.13); }
-    .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; max-width: 940px; height: 300px; margin: auto; }
-    .role { position: relative; min-height: 150px; height: 100%; border: 0; border-radius: 0; padding: 22px 22px 18px; background: #efefec; box-shadow: none; }
+    .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 8px; max-width: 1100px; height: 330px; margin: auto; }
+    .role { position: relative; min-height: 150px; height: 100%; border: 1px solid var(--line); border-radius: 12px 12px 0 0; padding: 22px 17px 18px; background: var(--panel); box-shadow: 0 8px 30px rgba(0,0,0,.035); }
     .role::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: #2463eb; }
     .role:nth-child(1) { height: 150px; }
-    .role:nth-child(2) { height: 205px; }
-    .role:nth-child(3) { height: 260px; }
-    .role:nth-child(4) { height: 300px; }
+    .role:nth-child(2) { height: 195px; }
+    .role:nth-child(3) { height: 240px; }
+    .role:nth-child(4) { height: 285px; }
     .role:nth-child(4)::before { background: #b93232; }
+    .role:nth-child(5) { height: 330px; }
+    .role--aspiration::before { background: #2f9e44; }
     .role-date { color: #77776f; font-size: .88rem; margin-top: 14px; }
     .role h3 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.18; }
     .role h4 { color: #77776f; font-size: .88rem; margin: 0; font-weight: 500; line-height: 1.35; }
@@ -172,6 +174,8 @@
       .profile-visual { min-height: 380px; }
       .profile-code-card { width: min(100%, 360px); padding: 21px; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline { height: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 12px; }
+      .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4), .role:nth-child(5) { height: 210px; }
     }
     @media (max-width: 800px) {
       .hero { grid-template-columns: 1fr; min-height: auto; gap: 20px; padding: 90px 0 65px; text-align: center; }
@@ -185,7 +189,7 @@
       .navlinks.open { display: flex; animation: menu-enter .3s ease both; }
       .menu { display: block; }
       .timeline { height: auto; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 12px; }
-      .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4) { height: 210px; }
+      .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4), .role:nth-child(5) { height: 210px; }
       .contact { padding: 95px 0; }
     }
     @media (max-width: 560px) {
@@ -208,7 +212,7 @@
       .section-head { margin-bottom: 32px; }
       .section-head h2 { font-size: clamp(2.2rem, 10vw, 3.3rem); }
       .timeline { grid-template-columns: 1fr; }
-      .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4) { height: 175px; }
+      .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4), .role:nth-child(5) { height: 175px; }
       .contact h2 { font-size: clamp(2.8rem, 12vw, 4rem); }
       footer .wrap { flex-direction: column; text-align: center; }
     }
@@ -430,7 +434,7 @@
           <h2>Career &amp; Experience</h2>
           <p class="section-note">Measured by impact, driven by challenges and delivered with quality.</p>
         </div>
-        <div class="timeline" aria-label="Career history">
+        <div class="timeline" aria-label="Career history and aspiration">
           <article class="card role reveal">
             <h3>Junior Software Engineer</h3>
             <h4>Sutherland</h4>
@@ -450,6 +454,11 @@
             <h3>Analyst Tester</h3>
             <h4>FNZ</h4>
             <div class="role-date">Feb 2026 - Present</div>
+          </article>
+          <article class="card role role--aspiration reveal">
+            <h3>Lead Analyst Tester</h3>
+            <h4>Aspiration</h4>
+            <div class="role-date">Apr 2027</div>
           </article>
         </div>
       </div>
