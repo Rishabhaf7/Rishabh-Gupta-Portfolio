@@ -112,24 +112,16 @@
     .stat b { display: block; font-size: 2rem; letter-spacing: -.06em; color: var(--text); }
     .stat span { color: var(--muted); font-size: .8rem; }
     .skills-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
-    .skill-card { position: relative; min-height: 230px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; border-radius: 22px; }
-    .skill-card:nth-child(1) { grid-column: span 7; background: #efefeb; }
-    .skill-card:nth-child(2) { grid-column: span 5; background: #e8ece8; }
-    .skill-card:nth-child(3) { grid-column: span 4; background: #edebe6; }
-    .skill-card:nth-child(4) { grid-column: span 4; background: #e8e9e3; }
-    .skill-card:nth-child(5) { grid-column: span 4; background: #f0eee8; }
-    .skill-card:nth-child(6) { grid-column: span 12; min-height: 190px; background: #262624; color: #f7f7f3; }
-    .skill-card:nth-child(6) p { color: #bdbdb5; }
-    .skill-card:nth-child(6) .tag { color: #ededE7; border-color: #4a4a45; background: #333330; }
-    .skill-card::after { content: ""; position: absolute; width: 150px; height: 150px; right: -70px; bottom: -85px; border: 1px solid rgba(44,44,40,.08); border-radius: 50%; box-shadow: 0 0 0 22px rgba(44,44,40,.025), 0 0 0 44px rgba(44,44,40,.018); pointer-events: none; }
-    .skill-card:nth-child(6)::after { border-color: rgba(255,255,255,.09); box-shadow: 0 0 0 22px rgba(255,255,255,.025), 0 0 0 44px rgba(255,255,255,.018); }
-    .skill-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
-    .skill-card h3 { margin: 0 0 13px; font-size: clamp(1.08rem, 1.2vw, 1.28rem); letter-spacing: -.025em; }
-    .skill-card p { position: relative; z-index: 1; max-width: 58ch; color: var(--muted); font-size: .9rem; line-height: 1.65; }
-    .skill-index { flex: 0 0 auto; min-width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(44,44,40,.12); border-radius: 50%; font-size: .68rem; font-weight: 700; letter-spacing: .08em; }
-    .skill-card:nth-child(6) .skill-index { border-color: #555550; }
+    .skill-card { position: relative; min-height: 230px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #393936; border-radius: 22px; background: #20201e; color: #f7f7f3; }
+    .skill-card:nth-child(1) { grid-column: span 7; }
+    .skill-card:nth-child(2) { grid-column: span 5; }
+    .skill-card:nth-child(3), .skill-card:nth-child(4), .skill-card:nth-child(5) { grid-column: span 4; }
+    .skill-card:nth-child(6) { grid-column: span 12; min-height: 190px; }
+    .skill-card::after { content: ""; position: absolute; width: 150px; height: 150px; right: -70px; bottom: -85px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; box-shadow: 0 0 0 22px rgba(255,255,255,.025), 0 0 0 44px rgba(255,255,255,.018); pointer-events: none; }
+    .skill-card h3 { margin: 0; font-size: clamp(1.08rem, 1.2vw, 1.28rem); letter-spacing: -.025em; }
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
     .tag { font-size: .72rem; padding: 6px 10px; border-radius: 999px; color: #444440; border: 1px solid #deded9; background: #f4f4f1; }
+    .skill-card .tag { position: relative; z-index: 1; color: #ededE7; border-color: #4a4a45; background: #333330; }
     .skill-card:hover, .edu-card:hover, .project:hover { transform: translateY(-7px); box-shadow: 0 18px 45px rgba(0,0,0,.075); border-color: rgba(40,40,35,.13); }
     .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 12px; max-width: 1100px; height: 330px; margin: auto; }
     .role { position: relative; min-width: 0; min-height: 150px; height: 100%; border: 1px solid var(--line); border-radius: 12px 12px 0 0; padding: 22px 17px 18px; background: var(--panel); box-shadow: 0 8px 30px rgba(0,0,0,.035); overflow-wrap: anywhere; transition: transform .3s ease, box-shadow .3s ease; }
@@ -500,11 +492,7 @@
         <div class="skills-grid">
    
 <article class="card skill-card reveal">
-  <div class="skill-card-head">
-    <h3>Testing &amp; Quality Engineering</h3>
-    <span class="skill-index">01</span>
-  </div>
-  <p>Comprehensive test planning, execution, validation and systematic defect management across application layers.</p>
+  <h3>Testing &amp; Quality Engineering</h3>
   <div class="chips">
     <span class="tag">Functional Testing</span>
     <span class="tag">API Testing</span>
@@ -520,11 +508,7 @@
 </article>
 
 <article class="card skill-card reveal">
-  <div class="skill-card-head">
-    <h3>Test Management &amp; Governance</h3>
-    <span class="skill-index">02</span>
-  </div>
-  <p>Structured test documentation, traceability, strategy development, defect tracking and quality reporting.</p>
+  <h3>Test Management &amp; Governance</h3>
   <div class="chips">
     <span class="tag">JIRA</span>
     <span class="tag">XRAY</span>
@@ -544,11 +528,7 @@
 </article>
 
 <article class="card skill-card reveal">
-  <div class="skill-card-head">
-    <h3>Leadership &amp; Management</h3>
-    <span class="skill-index">03</span>
-  </div>
-  <p>Mentoring, stakeholder alignment, team effectiveness and process optimization.</p>
+  <h3>Leadership &amp; Management</h3>
   <div class="chips">
     <span class="tag">Team Leadership</span>
     <span class="tag">Technical Mentoring</span>
@@ -563,11 +543,7 @@
 </article>
 
 <article class="card skill-card reveal">
-  <div class="skill-card-head">
-    <h3>Data &amp; API Technologies</h3>
-    <span class="skill-index">04</span>
-  </div>
-  <p>API integrations, backend services, database operations, data integrity and end-to-end workflows.</p>
+  <h3>Data &amp; API Technologies</h3>
   <div class="chips">
     <span class="tag">Postman</span>
     <span class="tag">Swagger</span>
@@ -586,11 +562,7 @@
 </article>
 
 <article class="card skill-card reveal">
-  <div class="skill-card-head">
-    <h3>Quality Engineering &amp; Analysis</h3>
-    <span class="skill-index">05</span>
-  </div>
-  <p>Analytical thinking, risk-based approaches and structured problem-solving that turn quality gaps into measurable improvements.</p>
+  <h3>Quality Engineering &amp; Analysis</h3>
   <div class="chips">
     <span class="tag">Requirement Analysis</span>
     <span class="tag">Root Cause Analysis</span>
@@ -604,11 +576,7 @@
 </article>
 
 <article class="card skill-card reveal">
-  <div class="skill-card-head">
-    <h3>Agile Delivery &amp; Collaboration</h3>
-    <span class="skill-index">06</span>
-  </div>
-  <p>Effective product delivery through iterative planning, team collaboration, prioritization and AI-driven productivity.</p>
+  <h3>Agile Delivery &amp; Collaboration</h3>
   <div class="chips">
     <span class="tag">Agile Methodology</span>
     <span class="tag">Scrum</span>
