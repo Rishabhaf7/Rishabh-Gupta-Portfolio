@@ -116,7 +116,7 @@
     .skill-card:hover, .edu-card:hover, .project:hover { transform: translateY(-7px); box-shadow: 0 18px 45px rgba(0,0,0,.075); border-color: rgba(40,40,35,.13); }
     .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 8px; max-width: 1100px; height: 330px; margin: auto; }
     .role { position: relative; min-height: 150px; height: 100%; border: 1px solid var(--line); border-radius: 12px 12px 0 0; padding: 22px 17px 18px; background: var(--panel); box-shadow: 0 8px 30px rgba(0,0,0,.035); }
-    .role::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: #2463eb; }
+    .role::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--text); }
     .role:nth-child(1) { height: 150px; }
     .role:nth-child(2) { height: 195px; }
     .role:nth-child(3) { height: 240px; }
@@ -128,12 +128,12 @@
     .role h3 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.18; }
     .role h4 { color: #77776f; font-size: .88rem; margin: 0; font-weight: 500; line-height: 1.35; }
     .career-details { position: relative; max-width: 940px; margin: 72px auto 0; }
-    .career-details::before { content: ""; position: absolute; top: 0; bottom: 0; left: 28%; width: 8px; transform: translateX(-50%); border-radius: 999px; background: #2463eb; }
+    .career-details::before { content: ""; position: absolute; top: 0; bottom: 0; left: 28%; width: 8px; transform: translateX(-50%); border-radius: 999px; background: var(--text); }
     .career-detail { position: relative; display: grid; grid-template-columns: 28% 72%; min-height: 168px; }
     .career-detail-date { padding: 14px 34px 14px 0; text-align: right; }
-    .career-detail-date h3 { margin: 0; color: #2463eb; font-size: 1.45rem; line-height: 1.15; }
+    .career-detail-date h3 { margin: 0; color: var(--text); font-size: 1.45rem; line-height: 1.15; }
     .career-detail-date p { margin: 8px 0 0; color: var(--muted); font-size: .72rem; line-height: 1.6; }
-    .career-detail::after { content: ""; position: absolute; left: 28%; top: 16px; width: 18px; height: 18px; transform: translateX(-50%); border: 5px solid #2463eb; border-radius: 50%; background: #f8f8f6; box-sizing: border-box; }
+    .career-detail::after { content: ""; position: absolute; left: 28%; top: 16px; width: 18px; height: 18px; transform: translateX(-50%); border: 5px solid var(--text); border-radius: 50%; background: #f8f8f6; box-sizing: border-box; }
     .career-detail:nth-child(1)::after { border-color: #2f9e44; }
     .career-detail:nth-child(2)::after { border-color: #b93232; }
     .career-detail:nth-child(4)::after { border-color: #77776f; }
