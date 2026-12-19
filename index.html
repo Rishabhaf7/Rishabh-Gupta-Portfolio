@@ -114,17 +114,17 @@
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
     .tag { font-size: .72rem; padding: 6px 10px; border-radius: 999px; color: #444440; border: 1px solid #deded9; background: #f4f4f1; }
     .skill-card:hover, .edu-card:hover, .project:hover { transform: translateY(-7px); box-shadow: 0 18px 45px rgba(0,0,0,.075); border-color: rgba(40,40,35,.13); }
-    .timeline { display: grid; gap: 16px; max-width: 940px; margin: auto; }
-    .role { display: grid; grid-template-columns: 190px 1fr; gap: 28px; }
-    .role-date, .project-type { color: #3f3f3a; }
-    .role-date { font-size: .78rem; font-weight: 600; }
-    .role-place { color: var(--muted); font-size: .82rem; margin-top: 6px; }
-    .role h3 { margin: 0; font-size: 1.3rem; }
-    .role h4 { color: #515154; font-size: .92rem; margin: 4px 0 15px; font-weight: 600; }
-    .role ul { color: var(--muted); padding-left: 19px; margin: 0; }
-    .role li { margin: 8px 0; }
-    .role-description { color: var(--muted) !important; font-size: .84rem; margin: 0 0 12px !important; }
-    .role-description--spaced { margin: 18px 0 10px !important; }
+    .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; max-width: 940px; height: 300px; margin: auto; }
+    .role { position: relative; min-height: 150px; height: 100%; border: 0; border-radius: 0; padding: 22px 22px 18px; background: #efefec; box-shadow: none; }
+    .role::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: #2463eb; }
+    .role:nth-child(1) { height: 150px; }
+    .role:nth-child(2) { height: 205px; }
+    .role:nth-child(3) { height: 260px; }
+    .role:nth-child(4) { height: 300px; }
+    .role:nth-child(4)::before { background: #b93232; }
+    .role-date { color: #77776f; font-size: .88rem; margin-top: 14px; }
+    .role h3 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.18; }
+    .role h4 { color: #77776f; font-size: .88rem; margin: 0; font-weight: 500; line-height: 1.35; }
     .education-detail { margin-top: 10px !important; }
     .highlights-heading { margin: 30px 0 14px; }
     .project { min-height: 275px; display: flex; flex-direction: column; justify-content: space-between; background: #f0f0ed; border: 0; box-shadow: none; }
@@ -184,7 +184,8 @@
       .navlinks { display: none; position: absolute; top: 54px; left: 0; right: 0; padding: 25px 30px; background: rgba(248,248,246,.98); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); box-shadow: 0 15px 30px rgba(0,0,0,.05); flex-direction: column; align-items: flex-start; gap: 20px; }
       .navlinks.open { display: flex; animation: menu-enter .3s ease both; }
       .menu { display: block; }
-      .role { grid-template-columns: 1fr; gap: 12px; }
+      .timeline { height: auto; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 12px; }
+      .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4) { height: 210px; }
       .contact { padding: 95px 0; }
     }
     @media (max-width: 560px) {
@@ -206,7 +207,8 @@
       .card { padding: 23px; }
       .section-head { margin-bottom: 32px; }
       .section-head h2 { font-size: clamp(2.2rem, 10vw, 3.3rem); }
-      .role { padding: 22px; }
+      .timeline { grid-template-columns: 1fr; }
+      .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4) { height: 175px; }
       .contact h2 { font-size: clamp(2.8rem, 12vw, 4rem); }
       footer .wrap { flex-direction: column; text-align: center; }
     }
@@ -428,43 +430,26 @@
           <h2>Career &amp; Experience</h2>
           <p class="section-note">Measured by impact, driven by challenges and delivered with quality.</p>
         </div>
-        <div class="timeline">
+        <div class="timeline" aria-label="Career history">
           <article class="card role reveal">
-            <div>
-              <div class="role-date">FEB 2026 - PRESENT</div>
-              <div class="role-place">Gurugram, Delhi NCR</div>
-            </div>
-            <div>
-              <h3>FNZ</h3>
-              <h4>Analyst Tester · Wealth Management / Fintech</h4>
-              <ul>
-                <li>Lead requirement analysis, story creation, test design, test execution, and defect management for an enterprise wealth management web application.</li>
-                <li>Use JIRA, XRAY, and Confluence for test management, defect tracking, reporting, and quality documentation.</li>
-                <li>Execute system, end-to-end, regression, API, and database testing, supporting delivery confidence and quality.</li>
-              </ul>
-            </div>
+            <h3>Junior Software Engineer</h3>
+            <h4>Sutherland</h4>
+            <div class="role-date">Apr 2022 - Jun 2024</div>
           </article>
           <article class="card role reveal">
-            <div>
-              <div class="role-date">APR 2022 - FEB 2026</div>
-              <div class="role-place">Bengaluru, Karnataka</div>
-            </div>
-            <div>
-              <h3>Sutherland</h3>
-              <h4>Software Engineer · Healthcare</h4>
-              <p class="role-description">Medical mobile app for real-time ultrasound imaging · Verification Engineer</p>
-              <ul>
-                <li>Created test strategies and traceability matrices aligned with product requirements and quality standards.</li>
-                <li>Led QA for Android (v14–16) and iOS (v18–26), including compatibility, stability, UAT, and pre-production testing using HP ALM, IBM DOORS, JIRA, and Confluence.</li>
-                <li>Performed API testing with Postman and browser developer tools, plus SQL testing to validate data accuracy.</li>
-                <li>Collaborated with cross-functional teams to resolve platform-specific issues and improve test coverage visibility.</li>
-              </ul>
-              <p class="role-description role-description--spaced">Data-driven web application for medical imaging quality · Quality Analyst</p>
-              <ul>
-                <li>Developed and executed functional, regression, and integration tests; managed test cases, results, and defects through JIRA and Zephyr.</li>
-                <li>Worked across QA, development, and product teams in Agile workflows, contributing reviews and feedback to improve quality.</li>
-              </ul>
-            </div>
+            <h3>Associate Software Engineer</h3>
+            <h4>Sutherland</h4>
+            <div class="role-date">Jul 2024 - Sep 2024</div>
+          </article>
+          <article class="card role reveal">
+            <h3>Software Engineer</h3>
+            <h4>Sutherland</h4>
+            <div class="role-date">Oct 2024 - Feb 2026</div>
+          </article>
+          <article class="card role reveal">
+            <h3>Analyst Tester</h3>
+            <h4>FNZ</h4>
+            <div class="role-date">Feb 2026 - Present</div>
           </article>
         </div>
       </div>
