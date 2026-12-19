@@ -113,6 +113,8 @@
     .stat span { color: var(--muted); font-size: .8rem; }
     .skills-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
     .skill-card { position: relative; min-height: 230px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #393936; border-radius: 22px; background: #20201e; color: #f7f7f3; }
+    .skill-card:nth-child(-n+5) { border-color: #d8d8d2; background: #e8e8e3; color: #242421; }
+    .skill-card:nth-child(-n+5)::after { border-color: rgba(36,36,33,.10); box-shadow: 0 0 0 22px rgba(36,36,33,.025), 0 0 0 44px rgba(36,36,33,.018); }
     .skill-card:nth-child(1) { grid-column: span 7; }
     .skill-card:nth-child(2) { grid-column: span 5; }
     .skill-card:nth-child(3), .skill-card:nth-child(4), .skill-card:nth-child(5) { grid-column: span 4; }
@@ -122,6 +124,7 @@
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
     .tag { font-size: .72rem; padding: 6px 10px; border-radius: 999px; color: #444440; border: 1px solid #deded9; background: #f4f4f1; }
     .skill-card .tag { position: relative; z-index: 1; color: #ededE7; border-color: #4a4a45; background: #333330; }
+    .skill-card:nth-child(-n+5) .tag { color: #3e3e39; border-color: #cdcdc6; background: #dcdcd6; }
     .skill-card:hover, .edu-card:hover, .project:hover { transform: translateY(-7px); box-shadow: 0 18px 45px rgba(0,0,0,.075); border-color: rgba(40,40,35,.13); }
     .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 12px; max-width: 1100px; height: 330px; margin: auto; }
     .role { position: relative; min-width: 0; min-height: 150px; height: 100%; border: 1px solid var(--line); border-radius: 12px 12px 0 0; padding: 22px 17px 18px; background: var(--panel); box-shadow: 0 8px 30px rgba(0,0,0,.035); overflow-wrap: anywhere; transition: transform .3s ease, box-shadow .3s ease; }
@@ -200,6 +203,13 @@
       .profile-visual { min-height: 380px; }
       .profile-code-card { width: min(100%, 360px); padding: 21px; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .skill-card:nth-child(1),
+      .skill-card:nth-child(2),
+      .skill-card:nth-child(3),
+      .skill-card:nth-child(4),
+      .skill-card:nth-child(5),
+      .skill-card:nth-child(6) { grid-column: auto; }
+      .skill-card:nth-child(6) { grid-column: span 2; }
       .timeline { height: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 12px; }
       .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4), .role:nth-child(5) { height: 210px; }
       .career-details { max-width: 760px; }
@@ -214,13 +224,6 @@
       .hero .actions { justify-content: center; }
       .profile-visual { min-height: 360px; margin-top: 10px; }
       .profile-code-card { width: min(90%, 370px); }
-      .skill-card:nth-child(1),
-      .skill-card:nth-child(2),
-      .skill-card:nth-child(3),
-      .skill-card:nth-child(4),
-      .skill-card:nth-child(5),
-      .skill-card:nth-child(6) { grid-column: span 6; min-height: 220px; }
-      .skill-card:nth-child(6) { grid-column: span 12; }
       .navlinks { display: none; position: absolute; top: 54px; left: 0; right: 0; padding: 25px 30px; background: rgba(248,248,246,.98); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); box-shadow: 0 15px 30px rgba(0,0,0,.05); flex-direction: column; align-items: flex-start; gap: 20px; }
       .navlinks.open { display: flex; animation: menu-enter .3s ease both; }
       .menu { display: block; }
