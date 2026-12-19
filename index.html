@@ -127,6 +127,21 @@
     .role-date { color: #77776f; font-size: .88rem; margin-top: 14px; }
     .role h3 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.18; }
     .role h4 { color: #77776f; font-size: .88rem; margin: 0; font-weight: 500; line-height: 1.35; }
+    .career-details { position: relative; max-width: 940px; margin: 72px auto 0; }
+    .career-details::before { content: ""; position: absolute; top: 0; bottom: 0; left: 28%; width: 8px; transform: translateX(-50%); border-radius: 999px; background: #2463eb; }
+    .career-detail { position: relative; display: grid; grid-template-columns: 28% 72%; min-height: 168px; }
+    .career-detail-date { padding: 14px 34px 14px 0; text-align: right; }
+    .career-detail-date h3 { margin: 0; color: #2463eb; font-size: 1.45rem; line-height: 1.15; }
+    .career-detail-date p { margin: 8px 0 0; color: var(--muted); font-size: .72rem; line-height: 1.6; }
+    .career-detail::after { content: ""; position: absolute; left: 28%; top: 16px; width: 18px; height: 18px; transform: translateX(-50%); border: 5px solid #2463eb; border-radius: 50%; background: #f8f8f6; box-sizing: border-box; }
+    .career-detail:nth-child(1)::after { border-color: #2f9e44; }
+    .career-detail:nth-child(2)::after { border-color: #b93232; }
+    .career-detail:nth-child(4)::after { border-color: #77776f; }
+    .career-detail-content { padding: 10px 0 34px 46px; }
+    .career-detail-content h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.025em; }
+    .career-detail-content .career-detail-meta { margin: 4px 0 14px; color: #51514c; font-size: .78rem; font-weight: 600; }
+    .career-detail-content ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .career-detail-content li { margin: 7px 0; line-height: 1.65; font-size: .86rem; }
     .education-detail { margin-top: 10px !important; }
     .highlights-heading { margin: 30px 0 14px; }
     .project { min-height: 275px; display: flex; flex-direction: column; justify-content: space-between; background: #f0f0ed; border: 0; box-shadow: none; }
@@ -176,6 +191,7 @@
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
       .timeline { height: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 12px; }
       .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4), .role:nth-child(5) { height: 210px; }
+      .career-details { max-width: 760px; }
     }
     @media (max-width: 800px) {
       .hero { grid-template-columns: 1fr; min-height: auto; gap: 20px; padding: 90px 0 65px; text-align: center; }
@@ -190,6 +206,11 @@
       .menu { display: block; }
       .timeline { height: auto; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 12px; }
       .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4), .role:nth-child(5) { height: 210px; }
+      .career-details::before { left: 24px; }
+      .career-detail { grid-template-columns: 1fr; padding-left: 54px; }
+      .career-detail-date { padding: 0 0 8px; text-align: left; }
+      .career-detail::after { left: 24px; top: 8px; }
+      .career-detail-content { padding: 0 0 38px; }
       .contact { padding: 95px 0; }
     }
     @media (max-width: 560px) {
@@ -459,6 +480,93 @@
             <h3>Lead Analyst Tester</h3>
             <h4>Aspiration</h4>
             <div class="role-date">Apr 2027</div>
+          </article>
+        </div>
+        <div class="career-details">
+          <article class="career-detail reveal">
+            <div class="career-detail-date">
+              <h3>2027</h3>
+              <p>April 2027</p>
+            </div>
+            <div class="career-detail-content">
+              <h3>Lead Analyst Tester</h3>
+              <p class="career-detail-meta">Aspiration | April 2027 | Future Target Role</p>
+              <ul>
+                <li>Drive strategic QA initiatives, test governance, and quality engineering practices.</li>
+                <li>Lead QA teams through planning, execution oversight, mentoring, and continuous improvement.</li>
+                <li>Align testing strategies with business objectives, delivery priorities, and product quality goals.</li>
+                <li>Promote automation, risk-based testing, and AI-driven quality engineering.</li>
+                <li>Strengthen release governance through quality metrics, defect trends, and delivery risk assessment.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="career-detail reveal">
+            <div class="career-detail-date">
+              <h3>2026</h3>
+              <p>February 2026 – Present</p>
+            </div>
+            <div class="career-detail-content">
+              <h3>Analyst Tester</h3>
+              <p class="career-detail-meta">FNZ | February 2026 – Present | FinTech</p>
+              <ul>
+                <li>Drive quality assurance for enterprise wealth management workflows across banking and financial services.</li>
+                <li>Translate complex business requirements into risk-based test strategies, scenarios, and comprehensive test coverage.</li>
+                <li>Validate financial transactions, business rules, integrations, and backend data through REST APIs and SQL.</li>
+                <li>Review automation effectiveness, identify coverage gaps, and prioritize critical scenarios based on release impact.</li>
+                <li>Leverage Generative AI, AI Agents, and AI Skills to optimize requirement analysis, test design, and QA workflows.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="career-detail reveal">
+            <div class="career-detail-date">
+              <h3>2024</h3>
+              <p>October 2024 – February 2026</p>
+            </div>
+            <div class="career-detail-content">
+              <h3>Software Engineer</h3>
+              <p class="career-detail-meta">Sutherland | October 2024 – February 2026 | Healthcare</p>
+              <ul>
+                <li>Took ownership of end-to-end verification activities and coordinated QA deliverables across multiple platforms.</li>
+                <li>Drove test strategy, planning, estimation, and risk-based testing for healthcare applications.</li>
+                <li>Mentored junior QA engineers and supported knowledge sharing, test reviews, and defect triage.</li>
+                <li>Validated DICOM imaging workflows, image integrity, metadata accuracy, and healthcare data protection.</li>
+                <li>Strengthened release confidence through test coverage analysis, traceability, and cross-functional collaboration.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="career-detail reveal">
+            <div class="career-detail-date">
+              <h3>2024</h3>
+              <p>July 2024 – September 2024</p>
+            </div>
+            <div class="career-detail-content">
+              <h3>Associate Software Engineer</h3>
+              <p class="career-detail-meta">Sutherland | July 2024 – September 2024 | Healthcare</p>
+              <ul>
+                <li>Expanded responsibilities from test execution to requirement analysis and test design.</li>
+                <li>Identified functional gaps, edge cases, and potential risks during requirement validation.</li>
+                <li>Strengthened API and database testing capabilities to validate application integrations.</li>
+                <li>Improved test documentation, defect reporting, and requirement-to-test traceability.</li>
+                <li>Collaborated with cross-functional teams to improve testing efficiency and delivery quality.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="career-detail reveal">
+            <div class="career-detail-date">
+              <h3>2022</h3>
+              <p>April 2022 – June 2024</p>
+            </div>
+            <div class="career-detail-content">
+              <h3>Junior Software Engineer</h3>
+              <p class="career-detail-meta">Sutherland | April 2022 – June 2024 | Healthcare</p>
+              <ul>
+                <li>Built a strong foundation in healthcare software quality through functional testing, test execution, and defect analysis.</li>
+                <li>Validated application workflows and real-time ultrasound functionality across healthcare solutions.</li>
+                <li>Collaborated with developers to investigate issues, reproduce defects, and verify fixes.</li>
+                <li>Developed expertise in SDLC, STLC, Agile practices, and structured test documentation.</li>
+                <li>Contributed to product reliability through systematic verification and exploratory testing.</li>
+              </ul>
+            </div>
           </article>
         </div>
       </div>
