@@ -104,8 +104,8 @@
     .card { background: var(--panel); border: 1px solid rgba(0,0,0,.055); border-radius: 20px; padding: 30px; box-shadow: 0 8px 30px rgba(0,0,0,.035); transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease; }
     .card p { color: var(--muted); margin: 0; }
     .about-grid > .card { display: flex; align-items: center; }
-    .summary-card { min-width: 0; }
-    .summary-card p { font-size: clamp(.92rem, .35vw + .85rem, 1.03rem); line-height: 1.8; overflow-wrap: anywhere; }
+    .summary-card { min-width: 0; width: 100%; align-items: flex-start; }
+    .summary-card p { max-width: 65ch; font-size: clamp(.92rem, .35vw + .85rem, 1.03rem); line-height: 1.8; overflow-wrap: anywhere; text-wrap: pretty; }
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .stat { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); transition: transform .3s ease, background .3s ease, box-shadow .3s ease; }
     .stat:hover { transform: translateY(-4px); background: #f0f0ed; box-shadow: 0 12px 28px rgba(0,0,0,.06); }
@@ -199,7 +199,8 @@
       .career-details { max-width: 760px; }
     }
     @media (max-width: 800px) {
-      .about-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 14px; }
+      .summary-card { width: 100%; }
       .hero { grid-template-columns: 1fr; min-height: auto; gap: 20px; padding: 90px 0 65px; text-align: center; }
       .hero-content { max-width: 650px; margin: auto; }
       .hero h1 { font-size: clamp(3.8rem, 11vw, 5.8rem); }
@@ -233,10 +234,11 @@
       .profile-code { font-size: clamp(10px, 2.8vw, 12px); line-height: 1.9; }
       .profile-window-bar { margin-bottom: 18px; }
       .profile-status { font-size: 8px; margin-top: 17px; }
-      .about-grid, .skills-grid, .project-grid, .edu-grid, .award-list { grid-template-columns: 1fr; }
+      .about-grid, .skills-grid, .project-grid, .edu-grid, .award-list, .stat-grid { grid-template-columns: 1fr; }
       .about-grid > .card { padding: 24px; }
-      .summary-card { padding: 20px; }
-      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .summary-card { width: 100%; padding: 20px; }
+      .summary-card p { font-size: .96rem; line-height: 1.75; }
+      .stat { padding: 18px 20px; }
       .card { padding: 23px; }
       .section-head { margin-bottom: 32px; }
       .section-head h2 { font-size: clamp(2.2rem, 10vw, 3.3rem); }
