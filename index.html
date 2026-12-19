@@ -104,6 +104,8 @@
     .card { background: var(--panel); border: 1px solid rgba(0,0,0,.055); border-radius: 20px; padding: 30px; box-shadow: 0 8px 30px rgba(0,0,0,.035); transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease; }
     .card p { color: var(--muted); margin: 0; }
     .about-grid > .card { display: flex; align-items: center; }
+    .summary-card { min-width: 0; }
+    .summary-card p { font-size: clamp(.92rem, .35vw + .85rem, 1.03rem); line-height: 1.8; overflow-wrap: anywhere; }
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .stat { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); transition: transform .3s ease, background .3s ease, box-shadow .3s ease; }
     .stat:hover { transform: translateY(-4px); background: #f0f0ed; box-shadow: 0 12px 28px rgba(0,0,0,.06); }
@@ -233,6 +235,7 @@
       .profile-status { font-size: 8px; margin-top: 17px; }
       .about-grid, .skills-grid, .project-grid, .edu-grid, .award-list { grid-template-columns: 1fr; }
       .about-grid > .card { padding: 24px; }
+      .summary-card { padding: 20px; }
       .stat-grid { grid-template-columns: 1fr 1fr; }
       .card { padding: 23px; }
       .section-head { margin-bottom: 32px; }
@@ -323,7 +326,7 @@
           <span class="section-note">Driven by the right mindset, powered by hard work and strengthened by teamwork.</span>
         </div>
         <div class="about-grid">
-          <article class="card reveal">
+          <article class="card summary-card reveal">
           <P>5+ years of adventures experience, specializing in QA strategy, test management and end-to-end quality assurance. Skilled in driving risk-based testing, leading QA initiatives, coordinating cross-functional teams and ensuring release readiness across enterprise, web, and mobile applications. Combining strong technical expertise in API testing, SQL, test automation and AI-driven QA with a strategic approach to quality engineering, continuous improvement and confident software delivery.</P>
           </article>
           <div class="stat-grid reveal">
