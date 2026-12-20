@@ -84,6 +84,57 @@
     font-weight: 700;
     color: #2563eb;
    }
+    
+.hobbies {
+  background: #111;
+  color: white;
+  padding: 90px 8%;
+}
+
+.hobbies-header {
+  margin-bottom: 35px;
+}
+
+.hobbies-header span {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #888;
+}
+
+.hobbies-header h2 {
+  font-size: clamp(32px, 5vw, 55px);
+  font-weight: 500;
+  margin-top: 15px;
+}
+
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.hobby {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+}
+
+.hobby img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.hobby:hover img {
+  transform: scale(1.06);
+}
+
+@media (max-width: 600px) {
+  .hobbies-grid {
+    grid-template-columns: 1fr;
+  }
+}
     .profile-code-card:hover { border-color: rgba(180,180,170,.6); box-shadow: 0 35px 100px rgba(0,0,0,.18); }
     .profile-window-bar { display: flex; align-items: center; gap: 7px; margin-bottom: 25px; }
     .profile-window-bar > span { width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; }
@@ -680,6 +731,29 @@
         </div>
       </div>
     </section>
+
+    
+<section class="hobbies">
+  <div class="hobbies-header">
+    <span>BEYOND THE SCREEN</span>
+    <h2>Life outside work.</h2>
+  </div>
+
+  <div class="hobbies-grid">
+    <div class="hobby">
+      <img src="images/swimming.jpg" alt="Swimming">
+    </div>
+
+    <div class="hobby">
+      <img src="images/gym.jpg" alt="Gym">
+    </div>
+
+    <div class="hobby">
+      <img src="images/mountains.jpg" alt="Mountain hiking">
+    </div>
+  </div>
+</section>
+
     <section id="contact" class="contact">
       <div class="wrap reveal">
         <h2>Let’s Normalise Quality</h2>
