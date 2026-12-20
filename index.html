@@ -86,54 +86,93 @@
    }
     
 .hobbies {
-  background: #111;
-  color: white;
-  padding: 90px 8%;
-}
-
-.hobbies-header {
-  margin-bottom: 35px;
-}
-
-.hobbies-header span {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #888;
-}
-
-.hobbies-header h2 {
-  font-size: clamp(32px, 5vw, 55px);
-  font-weight: 500;
-  margin-top: 15px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .hobbies-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
 .hobby {
+  position: relative;
+  min-height: 330px;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
-  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: 0 8px 30px rgba(0,0,0,.035);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease;
 }
 
-.hobby img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+.hobby:nth-child(2) {
+  background: #20201e;
+  color: #f7f7f3;
+  border-color: #393936;
 }
 
-.hobby:hover img {
-  transform: scale(1.06);
+.hobby:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 45px rgba(0,0,0,.075);
+  border-color: rgba(40,40,35,.13);
 }
 
-@media (max-width: 600px) {
-  .hobbies-grid {
-    grid-template-columns: 1fr;
-  }
+.hobby-icon {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  margin: 8px auto 20px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f0f0ed;
+  color: #242421;
+}
+
+.hobby:nth-child(2) .hobby-icon {
+  border-color: #4a4a45;
+  background: #333330;
+  color: #ededE7;
+}
+
+.hobby-icon svg {
+  width: 58px;
+  height: 58px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hobby-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hobby-content h3 {
+  margin: 0 0 7px;
+  font-size: 1.35rem;
+  letter-spacing: -.035em;
+}
+
+.hobby-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.7;
+}
+
+.hobby:nth-child(2) .hobby-content p {
+  color: #b4b4ad;
 }
     .profile-code-card:hover { border-color: rgba(180,180,170,.6); box-shadow: 0 35px 100px rgba(0,0,0,.18); }
     .profile-window-bar { display: flex; align-items: center; gap: 7px; margin-bottom: 25px; }
@@ -322,6 +361,8 @@
       .section-head h2 { font-size: clamp(2.2rem, 10vw, 3.3rem); }
       .timeline { grid-template-columns: 1fr; }
       .role, .role:nth-child(1), .role:nth-child(2), .role:nth-child(3), .role:nth-child(4), .role:nth-child(5) { height: 175px; }
+      .hobbies-grid { grid-template-columns: 1fr; }
+      .hobby { min-height: 290px; }
       .contact h2 { font-size: clamp(2.8rem, 12vw, 4rem); }
       footer .wrap { flex-direction: column; text-align: center; }
     }
@@ -353,6 +394,7 @@
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
+        <a href="#hobbies">Hobbies</a>
         <a class="nav-cta" href="#contact">Contact</a>
       </div>
     </nav>
@@ -733,23 +775,55 @@
     </section>
 
     
-<section class="hobbies">
-  <div class="hobbies-header">
-    <span>BEYOND THE SCREEN</span>
-    <h2>Life outside work.</h2>
-  </div>
-
-  <div class="hobbies-grid">
-    <div class="hobby">
-      <img src="images/swimming.jpg" alt="Swimming">
+<section id="hobbies" class="hobbies">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">BEYOND THE SCREEN</div>
+      <h2>Life outside work.</h2>
+      <p class="section-note">The habits that keep me balanced, curious and ready for the next challenge.</p>
     </div>
 
-    <div class="hobby">
-      <img src="images/gym.jpg" alt="Gym">
-    </div>
+    <div class="hobbies-grid">
+      <article class="hobby reveal">
+        <div class="hobby-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <path d="M13 38c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 8 5"/>
+            <path d="M13 48c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 8 5"/>
+            <circle cx="29" cy="17" r="5"/>
+            <path d="m34 22 10 7-8 7"/>
+          </svg>
+        </div>
+        <div class="hobby-content">
+          <h3>Swimming</h3>
+          <p>Building endurance and finding focus through steady, deliberate movement.</p>
+        </div>
+      </article>
 
-    <div class="hobby">
-      <img src="images/mountains.jpg" alt="Mountain hiking">
+      <article class="hobby reveal">
+        <div class="hobby-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <path d="M8 32h48M15 24v16M49 24v16M21 27v10M43 27v10"/>
+            <circle cx="32" cy="32" r="3"/>
+          </svg>
+        </div>
+        <div class="hobby-content">
+          <h3>Fitness</h3>
+          <p>Strength, consistency and discipline—progress measured one session at a time.</p>
+        </div>
+      </article>
+
+      <article class="hobby reveal">
+        <div class="hobby-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <path d="M8 50 24 27l8 11 8-16 16 28Z"/>
+            <path d="m19 34 5 4 4-5M35 28l5 5 5-6"/>
+          </svg>
+        </div>
+        <div class="hobby-content">
+          <h3>Mountain Hiking</h3>
+          <p>Exploring new trails, fresh perspectives and the rewards of a longer path.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
